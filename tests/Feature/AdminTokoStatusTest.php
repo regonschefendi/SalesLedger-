@@ -82,6 +82,21 @@ class AdminTokoStatusTest extends TestCase
             });
     }
 
+    public function test_sales_store_list_does_not_mark_store_without_invoices_as_paid(): void
+    {
+        $admin = $this->makeAdmin();
+        $sales = $this->makeSales($admin);
+        $toko = $this->makeToko($admin, 'Toko Baru');
+        $sales->tokosPegangan()->attach($toko->id);
+
+        $this->actingAs($admin)
+            ->get('/admin/sales/'.$sales->id)
+            ->assertOk()
+            ->assertViewHas('tokoPegangan', function ($tokoPegangan) use ($toko) {
+                return $tokoPegangan->firstWhere('id', $toko->id)->status === 'belum_ada_faktur';
+            });
+    }
+
     public function test_store_with_unpaid_invoices_is_marked_as_unpaid(): void
     {
         $admin = $this->makeAdmin();

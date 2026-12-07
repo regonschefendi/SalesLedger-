@@ -67,11 +67,15 @@ class SalesController extends Controller
                 return max(0, $f->total_tagihan - $f->total_dibayar);
             });
 
+            $totalNota = $faktursToko->count();
+
             return (object) [
                 'id' => $toko->id,
                 'nama_toko' => $toko->nama_toko,
-                'total_nota' => $faktursToko->count(),
-                'status' => $sisa > 0 ? 'belum_lunas' : 'lunas',
+                'total_nota' => $totalNota,
+                'status' => $totalNota === 0
+                    ? 'belum_ada_faktur'
+                    : ($sisa > 0 ? 'belum_lunas' : 'lunas'),
             ];
         });
 

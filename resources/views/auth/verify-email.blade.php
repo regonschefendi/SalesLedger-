@@ -19,7 +19,24 @@
                 <p class="text-xs text-gray-500 px-4 leading-relaxed">
                     Masukkan 6 digit kode verifikasi rahasia yang dikirim ke email akun Anda.
                 </p>
+                <p class="text-xs text-gray-500 px-4 leading-relaxed">
+                    Kode dikirim ke <strong class="text-gray-700">{{ auth()->user()->email }}</strong>
+                </p>
+                <button type="button" onclick="toggleEmailForm()" class="text-xs font-bold text-[#0F47A1] hover:underline">
+                    Salah memasukkan email? Ganti email
+                </button>
             </div>
+
+            <form id="emailForm" class="hidden space-y-3 text-left bg-gray-50 border border-gray-100 rounded-2xl p-4">
+                <label for="new-email" class="block text-[11px] font-bold text-gray-600">Email yang benar</label>
+                <input type="email" id="new-email" name="email" placeholder="nama@email.com" required
+                       class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition">
+                <div id="email-error" class="hidden text-xs bg-red-50 border border-red-200 text-red-600 px-4 py-2.5 rounded-xl font-medium"></div>
+                <div class="flex space-x-2">
+                    <button type="button" onclick="toggleEmailForm()" class="flex-1 bg-white border border-gray-200 text-gray-600 font-semibold py-2.5 rounded-xl text-xs">Batal</button>
+                    <button type="submit" id="btn-email-submit" class="flex-1 bg-[#0F47A1] hover:bg-blue-900 text-white font-semibold py-2.5 rounded-xl text-xs transition">Simpan & Kirim Kode</button>
+                </div>
+            </form>
 
             <form id="otpForm" class="space-y-6 pt-4">
                 <div>
@@ -96,6 +113,79 @@
 
             startTimer();
         };
+
+        function toggleEmailForm() {
+            const form = document.getElementById('emailForm');
+            const otpForm = document.getElementById('otpForm');
+            const willShow = form.classList.contains('hidden');
+
+            form.classList.toggle('hidden', !willShow);
+            otpForm.classList.toggle('hidden', willShow);
+
+            if (willShow) {
+                document.getElementById('new-email').value = '';
+                document.getElementById('email-error').classList.add('hidden');
+                document.getElementById('new-email').focus();
+            }
+        }
+
+        // AJAX: Simpan email yang benar lalu kirim ulang OTP
+        document.getElementById('emailForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const errorBox = document.getElementById('email-error');
+            const btn = document.getElementById('btn-email-submit');
+
+            errorBox.classList.add('hidden');
+            btn.disabled = true;
+            btn.innerText = 'Menyimpan...';
+            Loading.show('Memperbarui email...');
+
+            let response;
+
+            try {
+                response = await fetch('/api/update-email', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'Accept': 'application/json'
+                    },
+                    body: new FormData(e.target)
+                });
+            } catch (error) {
+                errorBox.innerText = 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.';
+                errorBox.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerText = 'Simpan & Kirim Kode';
+                Loading.hide();
+                return;
+            }
+
+            const result = await ApiClient.read(response);
+
+            if (response.status === 401) {
+                window.location.href = '/login';
+                return;
+            }
+
+            if (result && response.ok && result.success) {
+                window.location.href = result.redirect || '/verify-email';
+                return;
+            }
+
+            if (result && result.errors && result.errors.email) {
+                errorBox.innerText = result.errors.email[0];
+            } else if (result && result.message) {
+                errorBox.innerText = result.message;
+            } else {
+                errorBox.innerText = ApiClient.message(response.status);
+            }
+
+            errorBox.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerText = 'Simpan & Kirim Kode';
+            Loading.hide();
+        });
 
         // AJAX: Submit OTP
         document.getElementById('otpForm').addEventListener('submit', async function(e) {

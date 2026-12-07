@@ -177,6 +177,67 @@ class AuthFlowTest extends TestCase
             ->assertJsonValidationErrors('email');
     }
 
+    public function test_unverified_user_can_correct_their_email_and_verify_with_new_code(): void
+    {
+        $this->postJson('/api/register', $this->registerPayload())
+            ->assertOk()
+            ->assertJson(['success' => true, 'redirect' => '/verify-email']);
+
+        $user = User::where('username', 'budi')->firstOrFail();
+
+        $oldOtp = (string) Cache::get('otp_budi@example.com');
+        $this->assertNotSame('', $oldOtp);
+
+        $this->postJson('/api/update-email', ['email' => 'EmailBenar@Example.com'])
+            ->assertOk()
+            ->assertJson(['success' => true, 'redirect' => '/verify-email']);
+
+        $user->refresh();
+        $this->assertSame('emailbenar@example.com', $user->email);
+        $this->assertNull($user->email_verified_at);
+
+        // Kode yang dikirim ke email yang salah tidak boleh dipakai lagi.
+        $this->assertNull(Cache::get('otp_budi@example.com'));
+
+        $newOtp = (string) Cache::get('otp_emailbenar@example.com');
+        $this->assertNotSame('', $newOtp);
+
+        $this->postJson('/api/verify-otp', ['otp' => $newOtp])
+            ->assertOk()
+            ->assertJson(['success' => true]);
+
+        $this->assertNotNull($user->fresh()->email_verified_at);
+    }
+
+    public function test_user_cannot_change_email_to_one_already_registered(): void
+    {
+        User::factory()->create(['email' => 'taken@example.com']);
+
+        $this->postJson('/api/register', $this->registerPayload())->assertOk();
+
+        $this->postJson('/api/update-email', ['email' => 'Taken@Example.com'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('email');
+
+        $this->assertSame('budi@example.com', User::where('username', 'budi')->firstOrFail()->email);
+    }
+
+    public function test_verified_user_cannot_change_email_from_verification_page(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'budi@example.com',
+            'email_verified_at' => now(),
+            'role' => 'admin',
+        ]);
+
+        $this->actingAs($user)
+            ->postJson('/api/update-email', ['email' => 'baru@example.com'])
+            ->assertStatus(400)
+            ->assertJson(['success' => false]);
+
+        $this->assertSame('budi@example.com', $user->fresh()->email);
+    }
+
     public function test_otp_is_locked_after_too_many_wrong_attempts(): void
     {
         $otp = $this->registerAndGetOtp();

@@ -108,8 +108,15 @@
                         <p class="text-[11px] text-gray-500 font-medium mt-0.5">{{ $toko->total_nota }} nota diproses</p>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded {{ $toko->status == 'lunas' ? 'text-[#10B981] bg-[#ECFDF5]' : 'text-[#F59E0B] bg-[#FFF7ED]' }}">
-                            {{ $toko->status == 'lunas' ? 'Lunas' : 'Belum Lunas' }}
+                        @php
+                            $statusBadge = match ($toko->status) {
+                                'lunas' => ['label' => 'Lunas', 'class' => 'text-[#10B981] bg-[#ECFDF5]'],
+                                'belum_lunas' => ['label' => 'Belum Lunas', 'class' => 'text-[#F59E0B] bg-[#FFF7ED]'],
+                                default => ['label' => 'Belum Ada Faktur', 'class' => 'text-gray-500 bg-gray-100'],
+                            };
+                        @endphp
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded {{ $statusBadge['class'] }}">
+                            {{ $statusBadge['label'] }}
                         </span>
                         <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                     </div>

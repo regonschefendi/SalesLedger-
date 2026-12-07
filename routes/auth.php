@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/verify-email', [AuthController::class, 'showVerifyEmail'])->name('verification.notice');
     Route::post('/api/verify-otp', [AuthController::class, 'verifyOtp'])->middleware('throttle:15,1');
     Route::post('/api/resend-otp', [AuthController::class, 'resendOtp'])->middleware('throttle:5,1');
+    Route::post('/api/update-email', [AuthController::class, 'updateEmail'])->middleware('throttle:5,1');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

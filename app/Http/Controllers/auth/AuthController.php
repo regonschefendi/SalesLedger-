@@ -203,6 +203,67 @@ class AuthController extends Controller
         return response()->json(['success' => true, 'message' => 'Kode baru telah dikirim!']);
     }
 
+    // 3b. Perbaiki Email yang Salah Saat Registrasi
+    public function updateEmail(Request $request)
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($user->email_verified_at) {
+            return response()->json(['success' => false, 'message' => 'Email sudah diverifikasi.'], 400);
+        }
+
+        $request->merge(['email' => $this->normalizeEmail($request->email)]);
+
+        $request->validate([
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                function (string $attribute, $value, \Closure $fail) use ($user) {
+                    if (User::whereRaw('LOWER(email) = ?', [$value])->where('id', '!=', $user->id)->exists()) {
+                        $fail('Email sudah terdaftar.');
+                    }
+                },
+            ],
+        ]);
+
+        $oldEmail = $this->normalizeEmail($user->email);
+        $newEmail = (string) $request->email;
+
+        $user->email = $newEmail;
+        $user->email_verified_at = null;
+        $user->save();
+
+        // Kode OTP lama yang dikirim ke email yang salah tidak boleh dipakai lagi.
+        if ($oldEmail !== $newEmail) {
+            Cache::forget('otp_'.$oldEmail);
+            Cache::forget('otp_attempts_'.$oldEmail);
+            Cache::forget('otp_cooldown_'.$oldEmail);
+        }
+
+        try {
+            $this->sendOtp($newEmail);
+        } catch (Throwable $e) {
+            Log::error('Email diperbarui tetapi OTP gagal dikirim.', [
+                'email' => $newEmail,
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'redirect' => '/verify-email?mail_failed=1',
+            ]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'redirect' => '/verify-email',
+            'message' => 'Email berhasil diperbarui. Kode OTP baru telah dikirim.',
+        ]);
+    }
+
     // 4. Verifikasi Inputan OTP User
     public function verifyOtp(Request $request)
     {

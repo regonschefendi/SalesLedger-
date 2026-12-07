@@ -27,6 +27,12 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>
+        <div class="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-xl mb-2">
+            <button type="button" id="mode-btn-ai" onclick="setInputMode('ai')" class="rounded-lg py-2.5 text-[13px] font-bold transition bg-white text-[#0F47A1] shadow-sm">Scan AI</button>
+            <button type="button" id="mode-btn-manual" onclick="setInputMode('manual')" class="rounded-lg py-2.5 text-[13px] font-bold transition text-gray-500">Isi Manual</button>
+        </div>
+        <p id="mode-hint" class="text-[11px] text-gray-500 leading-relaxed mb-5">Foto akan dibaca otomatis oleh AI. Jika AI gagal, Anda tetap bisa lanjut mengisi manual.</p>
+
         <div class="grid grid-cols-2 gap-4">
             <label onclick="return handleCameraLabelClick(event)" class="cursor-pointer bg-[#F0F5FF] border border-[#0F47A1]/20 rounded-2xl p-6 flex flex-col items-center justify-center text-center transition hover:bg-blue-50 active:scale-95">
                 <input type="file" id="input-camera-native" accept="image/*" capture="environment" class="hidden" onchange="handleUpload(this)">
@@ -86,6 +92,29 @@
     let cameraStream = null;
     let cameraBusy = false;
     let cameraRequestId = 0;
+    let inputMode = 'ai';
+
+    function setInputMode(mode) {
+        inputMode = mode === 'manual' ? 'manual' : 'ai';
+
+        const aiBtn = document.getElementById('mode-btn-ai');
+        const manualBtn = document.getElementById('mode-btn-manual');
+        const hint = document.getElementById('mode-hint');
+
+        if (!aiBtn || !manualBtn) return;
+
+        const active = 'rounded-lg py-2.5 text-[13px] font-bold transition bg-white text-[#0F47A1] shadow-sm';
+        const inactive = 'rounded-lg py-2.5 text-[13px] font-bold transition text-gray-500';
+
+        aiBtn.className = inputMode === 'ai' ? active : inactive;
+        manualBtn.className = inputMode === 'manual' ? active : inactive;
+
+        if (hint) {
+            hint.innerText = inputMode === 'manual'
+                ? 'Foto tetap dilampirkan sebagai bukti, lalu Anda isi sendiri data fakturnya tanpa menunggu proses AI.'
+                : 'Foto akan dibaca otomatis oleh AI. Jika AI gagal, Anda tetap bisa lanjut mengisi manual.';
+        }
+    }
 
     function toggleUploadModal() {
         const modal = document.getElementById('upload-modal');
@@ -448,6 +477,14 @@
 
         try {
             const { blob, dataUrl } = await compressImage(file);
+
+            // Mode isi manual melewati proses AI sepenuhnya. Foto tetap
+            // disimpan sebagai bukti lalu user langsung mengisi datanya.
+            if (inputMode === 'manual') {
+                saveManualInput(dataUrl);
+                return;
+            }
+
             await sendToOcrApi(blob, dataUrl);
         } catch (e) {
             console.error(e);
@@ -462,6 +499,33 @@
         modal.classList.remove('flex');
     }
 
+    function saveManualInput(compressedBase64) {
+        showLoadingOverlay(false);
+
+        // Buat data kosong dengan flag is_manual agar halaman input langsung
+        // membuka form pengisian manual.
+        const now = new Date();
+        const tanggalHariIni = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + now.getFullYear();
+        const fallbackData = {
+            nama_toko: '',
+            nomor_faktur: 'INV-' + Math.floor(10000 + Math.random() * 90000),
+            tanggal_nota: tanggalHariIni,
+            total_tagihan: 0,
+            is_manual: true
+        };
+
+        // PENTING: Foto tetap disimpan ke sessionStorage biar ga hilang!
+        const dataSaved = safeSessionSet('ocrData', JSON.stringify(fallbackData));
+        const imageSaved = safeSessionSet('ocrImage', compressedBase64);
+
+        if (!dataSaved || !imageSaved) {
+            showSessionError();
+            return;
+        }
+
+        window.location.href = "{{ route('sales.input') }}";
+    }
+
     function triggerManualFallback(compressedBase64) {
         showLoadingOverlay(false);
 
@@ -471,27 +535,7 @@
 
         const btnManual = document.getElementById('btn-lanjut-manual');
         btnManual.onclick = function() {
-            // Buat data kosong sebagai fallback, pasang flag is_manual
-            const now = new Date();
-            const tanggalHariIni = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + now.getFullYear();
-            const fallbackData = {
-                nama_toko: '',
-                nomor_faktur: 'INV-' + Math.floor(10000 + Math.random() * 90000), // Random default INV
-                tanggal_nota: tanggalHariIni, // Hari ini (dd/mm/yyyy)
-                total_tagihan: 0,
-                is_manual: true 
-            };
-            
-            // PENTING: Foto tetap disimpen ke sessionStorage biar ga hilang!
-            const dataSaved = safeSessionSet('ocrData', JSON.stringify(fallbackData));
-            const imageSaved = safeSessionSet('ocrImage', compressedBase64);
-
-            if (!dataSaved || !imageSaved) {
-                showSessionError();
-                return;
-            }
-            
-            window.location.href = "{{ route('sales.input') }}";
+            saveManualInput(compressedBase64);
         };
     }
 

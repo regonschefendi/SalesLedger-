@@ -67,6 +67,26 @@ class AdminTokoStatusTest extends TestCase
             ->assertViewHas('stats', fn ($stats) => $stats['belum_lunas'] === 0);
     }
 
+    public function test_invoice_count_returned_as_string_zero_is_still_treated_as_no_invoice(): void
+    {
+        // PostgreSQL mengembalikan hasil COUNT sebagai string pada sebagian
+        // konfigurasi PDO, sehingga perbandingan ketat dengan 0 bisa gagal.
+        $this->assertSame(
+            'belum_ada_faktur',
+            Toko::paymentStatusFromInvoices('0', '0', '0')
+        );
+
+        $this->assertSame(
+            'lunas',
+            Toko::paymentStatusFromInvoices('2', '100000', '100000')
+        );
+
+        $this->assertSame(
+            'belum_lunas',
+            Toko::paymentStatusFromInvoices('2', '100000', '50000')
+        );
+    }
+
     public function test_store_with_fully_paid_invoices_is_marked_as_paid(): void
     {
         $admin = $this->makeAdmin();

@@ -48,4 +48,21 @@ class Toko extends Model
     {
         return $query->where('admin_id', $admin instanceof User ? $admin->id : $admin);
     }
+
+    /**
+     * Tentukan status pembayaran toko dari hasil agregat faktur.
+     *
+     * Nilai bisa berupa string pada driver database tertentu (mis. bigint
+     * PostgreSQL), jadi semua angka dikonversi manual terlebih dahulu.
+     */
+    public static function paymentStatusFromInvoices(mixed $fakturCount, mixed $totalTagihan, mixed $totalDibayar): string
+    {
+        if ((int) $fakturCount === 0) {
+            return 'belum_ada_faktur';
+        }
+
+        $sisa = (float) $totalTagihan - (float) $totalDibayar;
+
+        return $sisa > 0 ? 'belum_lunas' : 'lunas';
+    }
 }

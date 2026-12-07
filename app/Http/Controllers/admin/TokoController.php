@@ -48,15 +48,11 @@ class TokoController extends Controller
 
                 // Kalkulasi status lunas/belum lunas dari seluruh faktur.
                 // Toko tanpa faktur tidak boleh dianggap lunas.
-                if ($toko->faktur_count === 0) {
-                    $toko->status_pembayaran = 'belum_ada_faktur';
-                } else {
-                    $totalTagihan = (float) $toko->total_tagihan_sum;
-                    $totalDibayar = (float) $toko->total_dibayar_sum;
-                    $sisa = $totalTagihan - $totalDibayar;
-
-                    $toko->status_pembayaran = $sisa > 0 ? 'belum_lunas' : 'lunas';
-                }
+                $toko->status_pembayaran = Toko::paymentStatusFromInvoices(
+                    $toko->faktur_count,
+                    $toko->total_tagihan_sum,
+                    $toko->total_dibayar_sum
+                );
 
                 $toko->sales_name = $toko->sales_name ?: 'Belum ditugaskan';
 

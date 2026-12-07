@@ -21,6 +21,14 @@ class Toko extends Model
         'sales_id',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'admin_id' => 'integer',
+            'sales_id' => 'integer',
+        ];
+    }
+
     public function admin()
     {
         return $this->belongsTo(User::class, 'admin_id');

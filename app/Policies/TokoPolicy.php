@@ -21,12 +21,12 @@ class TokoPolicy
     public function view(User $user, Toko $toko): bool
     {
         if ($user->role === 'admin') {
-            return $toko->admin_id === $user->id;
+            return (int) $toko->admin_id === (int) $user->id;
         }
 
         return $user->role === 'sales'
             && $user->parent_admin_id !== null
-            && $toko->admin_id === $user->parent_admin_id;
+            && (int) $toko->admin_id === (int) $user->parent_admin_id;
     }
 
     /**
@@ -42,7 +42,7 @@ class TokoPolicy
      */
     public function update(User $user, Toko $toko): bool
     {
-        return $user->role === 'admin' && $toko->admin_id === $user->id;
+        return $user->role === 'admin' && (int) $toko->admin_id === (int) $user->id;
     }
 
     /**
@@ -50,7 +50,7 @@ class TokoPolicy
      */
     public function delete(User $user, Toko $toko): bool
     {
-        return $user->role === 'admin' && $toko->admin_id === $user->id;
+        return $user->role === 'admin' && (int) $toko->admin_id === (int) $user->id;
     }
 
     /**

@@ -10,6 +10,7 @@ use App\Support\Format;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
 class SalesRiwayatController extends Controller
@@ -63,7 +64,7 @@ class SalesRiwayatController extends Controller
     public function show($id)
     {
         // Pastikan hanya bisa lihat faktur miliknya sendiri
-        $faktur = Faktur::with('toko')->forSales(Auth::user())->findOrFail($id);
+        $faktur = Faktur::with(['toko', 'pembayarans'])->forSales(Auth::user())->findOrFail($id);
 
         return view('sales.riwayat.show', compact('faktur'));
     }
@@ -103,23 +104,31 @@ class SalesRiwayatController extends Controller
             'metode_pembayaran.in' => 'Metode pembayaran tidak valid.',
         ]);
 
-        // Hitung total dibayar yang baru (Pembayaran lama + Nominal baru)
-        $totalDibayarBaru = $faktur->total_dibayar + $request->nominal_pembayaran;
+        // Hitung nominal yang benar-benar dibayarkan (dibatasi sisa tagihan)
+        $sisaTagihan = max(0, (float) $faktur->total_tagihan - (float) $faktur->total_dibayar);
+        $nominalDibayar = min((float) $request->nominal_pembayaran, $sisaTagihan);
 
-        // Cegah kelebihan bayar
-        if ($totalDibayarBaru > $faktur->total_tagihan) {
-            $totalDibayarBaru = $faktur->total_tagihan;
+        if ($nominalDibayar <= 0) {
+            return redirect()->route('sales.riwayat.show', $id)->with('error', 'Faktur sudah lunas.');
         }
 
-        // Tentukan status
-        $statusBaru = ($totalDibayarBaru >= $faktur->total_tagihan) ? 'lunas' : 'belum_lunas';
+        $totalDibayarBaru = (float) $faktur->total_dibayar + $nominalDibayar;
+        $statusBaru = ($totalDibayarBaru >= (float) $faktur->total_tagihan) ? 'lunas' : 'belum_lunas';
 
-        $faktur->update([
-            'total_dibayar' => $totalDibayarBaru,
-            'metode_bayar' => $request->metode_pembayaran,
-            'tanggal_pembayaran' => $request->tanggal_pembayaran,
-            'status' => $statusBaru,
-        ]);
+        DB::transaction(function () use ($faktur, $request, $totalDibayarBaru, $statusBaru, $nominalDibayar) {
+            $faktur->update([
+                'total_dibayar' => $totalDibayarBaru,
+                'metode_bayar' => $request->metode_pembayaran,
+                'tanggal_pembayaran' => $request->tanggal_pembayaran,
+                'status' => $statusBaru,
+            ]);
+
+            $faktur->pembayarans()->create([
+                'tanggal_pembayaran' => $request->tanggal_pembayaran,
+                'nominal' => $nominalDibayar,
+                'metode_bayar' => $request->metode_pembayaran,
+            ]);
+        });
 
         // Notifikasi untuk admin bahwa sales mencatat pembayaran.
         /** @var User $sales */
@@ -132,7 +141,7 @@ class SalesRiwayatController extends Controller
                 new SystemNotification(
                     'Pembayaran Dicatat',
                     $sales->full_name.' mencatat pembayaran nota '.$faktur->nomor_faktur
-                        .' sebesar '.Format::rupiah($request->nominal_pembayaran).'.',
+                        .' sebesar '.Format::rupiah($nominalDibayar).'.',
                     route('admin.pembukuan.show', $faktur->id),
                     'pembayaran'
                 )

@@ -59,6 +59,8 @@
                 </div>
             </div>
 
+            @include('partials.payment-history', ['faktur' => $faktur])
+
         </div>
 
         <div class="p-4 bg-white border-t border-gray-100 fixed bottom-0 inset-x-0 max-w-md mx-auto z-40">

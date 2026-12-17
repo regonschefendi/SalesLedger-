@@ -250,7 +250,7 @@ class AdminController extends Controller
         $admin = Auth::user();
 
         // Mencegah admin luar menembak ID nota lewat URL manual.
-        $faktur = Faktur::forAdmin($admin)->with(['user', 'toko'])->findOrFail($id);
+        $faktur = Faktur::forAdmin($admin)->with(['user', 'toko', 'pembayarans'])->findOrFail($id);
 
         $backUrl = route('admin.pembukuan.index');
 

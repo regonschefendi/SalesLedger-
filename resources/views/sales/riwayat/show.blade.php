@@ -66,6 +66,10 @@
                         </span>
                     </div>
                 </div>
+
+                <div class="w-full mt-4">
+                    @include('partials.payment-history', ['faktur' => $faktur])
+                </div>
             </div>
         </main>
 

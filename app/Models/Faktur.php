@@ -30,6 +30,11 @@ class Faktur extends Model
         return $this->belongsTo(Toko::class);
     }
 
+    public function pembayarans()
+    {
+        return $this->hasMany(FakturPembayaran::class)->orderBy('id');
+    }
+
     public function scopeForAdmin(Builder $query, User|int $admin): Builder
     {
         $adminId = $admin instanceof User ? $admin->id : $admin;

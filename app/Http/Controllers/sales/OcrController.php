@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
@@ -427,18 +428,32 @@ class OcrController extends Controller
             $totalDibayar = $totalTagihan;
         }
 
+        $tanggalPembayaran = $totalDibayar > 0 ? Carbon::today()->toDateString() : null;
+
         try {
-            $faktur = Faktur::create([
-                'toko_id' => $request->toko_id,
-                'nomor_faktur' => $request->nomor_faktur,
-                'tanggal_nota' => $request->tanggal_nota,
-                'tanggal_pembayaran' => $totalDibayar > 0 ? Carbon::today()->toDateString() : null,
-                'total_tagihan' => $totalTagihan,
-                'total_dibayar' => $totalDibayar,
-                'metode_bayar' => $request->metode_bayar,
-                'status' => ($totalDibayar >= $totalTagihan) ? 'lunas' : 'belum_lunas',
-                'sales_id' => $sales->id,
-            ]);
+            $faktur = DB::transaction(function () use ($request, $sales, $totalTagihan, $totalDibayar, $tanggalPembayaran) {
+                $faktur = Faktur::create([
+                    'toko_id' => $request->toko_id,
+                    'nomor_faktur' => $request->nomor_faktur,
+                    'tanggal_nota' => $request->tanggal_nota,
+                    'tanggal_pembayaran' => $tanggalPembayaran,
+                    'total_tagihan' => $totalTagihan,
+                    'total_dibayar' => $totalDibayar,
+                    'metode_bayar' => $request->metode_bayar,
+                    'status' => ($totalDibayar >= $totalTagihan) ? 'lunas' : 'belum_lunas',
+                    'sales_id' => $sales->id,
+                ]);
+
+                if ($totalDibayar > 0) {
+                    $faktur->pembayarans()->create([
+                        'tanggal_pembayaran' => $tanggalPembayaran,
+                        'nominal' => $totalDibayar,
+                        'metode_bayar' => $request->metode_bayar,
+                    ]);
+                }
+
+                return $faktur;
+            });
         } catch (\Throwable $e) {
             Log::error('Gagal menyimpan faktur.', [
                 'sales_id' => $sales->id,

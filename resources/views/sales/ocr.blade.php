@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
     <x-head title="Unggah Nota - Sales Ledger" :csrf="true">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/airbnb.css">
+        <link rel="stylesheet" href="/vendor/flatpickr/flatpickr.min.css">
+        <link rel="stylesheet" type="text/css" href="/vendor/flatpickr/airbnb.css">
     </x-head>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased">
@@ -36,7 +36,7 @@
                     <div class="relative">
                         <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         
-                        <input type="text" id="input-nama" onkeyup="searchTokoProcess(this.value)" autocomplete="off" placeholder="Ketik nama toko..." class="w-full border-2 border-blue-100 bg-blue-50/30 rounded-2xl pl-10 pr-10 py-3 text-[13px] font-bold text-gray-900 focus:ring-0 focus:border-[#0F47A1] transition outline-none">
+                        <input type="text" id="input-nama" oninput="searchTokoProcess(this.value)" autocomplete="off" placeholder="Ketik nama toko..." class="w-full border-2 border-blue-100 bg-blue-50/30 rounded-2xl pl-10 pr-10 py-3 text-[13px] font-bold text-gray-900 focus:ring-0 focus:border-[#0F47A1] transition outline-none">
                         
                         <button id="btn-clear-toko" type="button" onclick="clearTokoSelection()" aria-label="Hapus pilihan toko" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center text-red-600 hover:text-red-700">
                             <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -716,9 +716,9 @@
         }
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="/vendor/flatpickr/flatpickr.min.js"></script>
     <!-- Locale Bahasa Indonesia -->
-    <script src="https://npmcdn.com/flatpickr/dist/l10n/id.js"></script>
+    <script src="/vendor/flatpickr/id.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

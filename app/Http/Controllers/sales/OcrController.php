@@ -57,43 +57,64 @@ class OcrController extends Controller
             $mimeType = $request->file('image')->getMimeType();
             $base64Image = base64_encode(file_get_contents($imagePath));
 
-            $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$apiKey}";
-            $prompt = 'Anda adalah asisten admin entri data. Ekstrak data dari foto faktur/nota ini. '
-                .'Kembalikan HANYA JSON valid tanpa markdown dengan format: '
-                .'{"nama_toko":"...","nomor_faktur":"...","tanggal_nota":"YYYY-MM-DD","total_tagihan":0}. '
-                .'Nama toko biasanya berada di samping/bawah tulisan Kepada/Penerima/Tgl. '
-                .'total_tagihan adalah jumlah akhir berupa angka murni tanpa titik, koma, atau Rp. '
-                .'Jika suatu data tidak ditemukan, kosongkan string atau isi 0.';
+            $model = trim((string) config('services.gemini.model', 'gemini-2.5-flash')) ?: 'gemini-2.5-flash';
+            $timeout = max(5, (int) config('services.gemini.timeout', 30));
+            $url = 'https://generativelanguage.googleapis.com/v1beta/models/'.rawurlencode($model).':generateContent';
+            $prompt = 'Ekstrak data faktur dari gambar nota ini. '
+                .'nama_toko adalah nama toko pelanggan (dekat Kepada/Penerima/Tgl). '
+                .'nomor_faktur adalah nomor nota. tanggal_nota format YYYY-MM-DD. '
+                .'total_tagihan adalah jumlah akhir berupa angka murni tanpa Rp, titik, atau koma. '
+                .'Kosongkan string atau isi 0 jika data tidak ditemukan.';
 
-            $response = Http::connectTimeout(10)
-                ->timeout(60)
+            $response = Http::withHeaders(['x-goog-api-key' => $apiKey])
+                ->acceptJson()
+                ->connectTimeout(min(5, $timeout))
+                ->timeout($timeout)
                 ->post($url, [
                     'contents' => [
                         [
                             'parts' => [
                                 ['text' => $prompt],
                                 [
-                                    'inline_data' => [
-                                        'mime_type' => $mimeType,
+                                    'inlineData' => [
+                                        'mimeType' => $mimeType,
                                         'data' => $base64Image,
                                     ],
                                 ],
                             ],
                         ],
                     ],
-                    // Respon Balik JSON
                     'generationConfig' => [
-                        'response_mime_type' => 'application/json',
+                        'responseMimeType' => 'application/json',
+                        'responseSchema' => [
+                            'type' => 'OBJECT',
+                            'properties' => [
+                                'nama_toko' => ['type' => 'STRING'],
+                                'nomor_faktur' => ['type' => 'STRING'],
+                                'tanggal_nota' => ['type' => 'STRING'],
+                                'total_tagihan' => ['type' => 'STRING'],
+                            ],
+                            'required' => ['nama_toko', 'nomor_faktur', 'tanggal_nota', 'total_tagihan'],
+                        ],
+                        'temperature' => 0,
+                        'maxOutputTokens' => 256,
+                        'thinkingConfig' => [
+                            'thinkingBudget' => 0,
+                        ],
                     ],
                 ]);
 
             if (! $response->successful()) {
                 Log::warning('Gemini OCR gagal.', ['status' => $response->status(), 'body' => $response->body()]);
 
+                $message = $response->status() === 429
+                    ? 'Batas pemakaian AI tercapai. Silakan isi data secara manual atau coba lagi nanti.'
+                    : 'Layanan AI sedang tidak tersedia. Silakan masukkan secara manual.';
+
                 return response()->json([
                     'success' => false,
-                    'message' => 'Layanan AI sedang tidak tersedia. Silakan masukkan secara manual.',
-                ], 502);
+                    'message' => $message,
+                ], $response->status() === 429 ? 429 : 502);
             }
 
             $result = $response->json();

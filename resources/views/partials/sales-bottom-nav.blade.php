@@ -85,9 +85,9 @@
 </div>
 
 <script>
-    const OCR_MAX_DIMENSION = 1600;
-    const OCR_TARGET_BYTES = 1.5 * 1024 * 1024;
-    const OCR_MIN_QUALITY = 0.45;
+    const OCR_MAX_DIMENSION = 1280;
+    const OCR_TARGET_BYTES = 1 * 1024 * 1024;
+    const OCR_MIN_QUALITY = 0.5;
 
     let cameraStream = null;
     let cameraBusy = false;
@@ -111,7 +111,7 @@
 
         if (hint) {
             hint.innerText = inputMode === 'manual'
-                ? 'Foto tetap dilampirkan sebagai bukti, lalu Anda isi sendiri data fakturnya tanpa menunggu proses AI.'
+                ? 'Anda mengisi sendiri data faktur tanpa menunggu proses AI. Foto tidak disimpan.'
                 : 'Foto akan dibaca otomatis oleh AI. Jika AI gagal, Anda tetap bisa lanjut mengisi manual.';
         }
     }
@@ -371,8 +371,8 @@
 
     /**
      * Kompres foto dari kamera/galeri agar aman untuk semua device:
-     * - Membatasi sisi terpanjang ke 1600px (teks nota tetap terbaca).
-     * - Menurunkan kualitas bertahap sampai ukuran file <= 2MB.
+     * - Membatasi sisi terpanjang ke 1280px agar upload dan inferensi lebih cepat.
+     * - Menurunkan kualitas bertahap sampai ukuran file <= 1MB.
      * - Hasilnya berupa Blob (dikirim ke server untuk OCR, tidak disimpan).
      */
     function compressImage(file) {

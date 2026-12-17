@@ -17,14 +17,14 @@
             
             <div class="w-full border border-gray-100 rounded-lg p-5 bg-white shadow-sm space-y-4">
                 <div class="flex items-center space-x-3 mb-4 border-b border-gray-50 pb-4">
-                    <div class="w-10 h-10 bg-[#ECFDF5] text-[#10B981] rounded-full flex items-center justify-center flex-shrink-0">
+                    <div class="w-10 h-10 bg-[#ECFDF5] text-[#047857] rounded-full flex items-center justify-center flex-shrink-0">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
                     </div>
                     <div>
                         <h3 class="text-[15px] font-bold text-gray-900">{{ $faktur->toko->nama_toko ?? '-' }}</h3>
                         <div class="mt-1.5 flex">
                         <span class="inline-flex items-center text-[12px] font-semibold text-gray-600 bg-gray-100/80 border border-gray-200/60 px-3 py-1 rounded-md tracking-wide">
-                            <svg class="w-3.5 h-3.5 mr-1.5 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
+                            <svg class="w-3.5 h-3.5 mr-1.5 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
                             {{ $faktur->nomor_faktur }}
                         </span>
                     </div>
@@ -49,7 +49,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                     <span class="text-[13px] font-bold text-gray-800">Status</span>
-                    <span class="text-[10px] font-bold px-3 py-1 rounded {{ $faktur->status === 'lunas' ? 'bg-[#ECFDF5] text-[#10B981]' : 'bg-[#FFF7ED] text-[#F59E0B]' }}">
+                    <span class="text-[12px] font-bold px-3 py-1 rounded {{ $faktur->status === 'lunas' ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FFF7ED] text-[#B45309]' }}">
                         {{ $faktur->status === 'lunas' ? 'Lunas' : 'Belum Lunas' }}
                     </span>
                 </div>

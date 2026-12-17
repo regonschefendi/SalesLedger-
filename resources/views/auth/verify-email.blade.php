@@ -24,13 +24,13 @@
             <form id="otpForm" class="space-y-6 pt-4">
                 <div>
                     <input type="text" id="otp-input" name="otp" maxlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" placeholder="000000" required 
-                           class="w-full bg-[#F3F4F6] border-0 rounded-2xl px-4 py-4 text-center text-2xl font-bold tracking-[10px] focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-300">
+                           class="w-full bg-[#F3F4F6] border-0 rounded-2xl px-4 py-4 text-center text-2xl font-bold tracking-[10px] focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-500">
                 </div>
 
                 <div id="error-box" class="hidden text-xs bg-red-50 border border-red-200 text-red-600 px-4 py-2.5 rounded-xl font-medium"></div>
 
                 <div class="text-xs text-gray-500">
-                    <span id="timer-text">Kode berlaku selama <strong id="countdown" class="text-red-500">02:00</strong></span>
+                    <span id="timer-text">Kode berlaku selama <strong id="countdown" class="text-red-600">02:00</strong></span>
                     <button type="button" id="btn-resend" onclick="resendOtp()" disabled 
                             class="hidden font-bold text-[#0F47A1] hover:underline disabled:opacity-50 disabled:no-underline">
                         Kirim Ulang Kode
@@ -43,7 +43,7 @@
             </form>
         </div>
 
-        <div class="text-center text-xs text-gray-400">
+        <div class="text-center text-xs text-gray-500">
             Sistem Keamanan Sales Ledger
         </div>
     </div>

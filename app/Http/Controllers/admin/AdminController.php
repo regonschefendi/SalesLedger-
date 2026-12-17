@@ -100,13 +100,16 @@ class AdminController extends Controller
 
         // Fitur Search Box (Nama Toko / No Nota)
         if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('nomor_faktur', 'ILIKE', "%{$search}%")
-                    ->orWhereHas('toko', function ($qToko) use ($search) {
-                        $qToko->where('nama_toko', 'ILIKE', "%{$search}%");
-                    });
-            });
+            $search = is_string($request->search) ? trim($request->search) : '';
+
+            if ($search !== '') {
+                $query->where(function ($q) use ($search) {
+                    $q->whereLike('nomor_faktur', "%{$search}%")
+                        ->orWhereHas('toko', function ($qToko) use ($search) {
+                            $qToko->whereLike('nama_toko', "%{$search}%");
+                        });
+                });
+            }
         }
 
         // Fitur Filter Waktu dari Chips
@@ -324,6 +327,10 @@ class AdminController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
+        $request->merge([
+            'admin_code' => strtoupper(trim((string) $request->admin_code)),
+        ]);
+
         $request->validate([
             'admin_code' => 'required|string|max:50|alpha_dash|unique:users,admin_code,'.$user->id,
         ], [
@@ -333,7 +340,7 @@ class AdminController extends Controller
         ]);
 
         $user->update([
-            'admin_code' => strtoupper($request->admin_code),
+            'admin_code' => $request->admin_code,
         ]);
 
         return redirect()->route('admin.profile.index')->with('success', 'Kode Kustom berhasil diperbarui!');

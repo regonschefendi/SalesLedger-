@@ -55,7 +55,7 @@
                         <div class="w-7 h-7 bg-blue-50 text-[#2563EB] rounded-full flex items-center justify-center flex-shrink-0">
                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
                         </div>
-                        <p class="text-[11px] font-bold text-gray-500">Total Nota</p>
+                        <p class="text-[12px] font-bold text-gray-500">Total Nota</p>
                     </div>
                     <p class="text-[14px] font-bold text-gray-900">{{ $stats['total_nota'] ?? 0 }} Nota</p>
                 </div>
@@ -65,27 +65,27 @@
                         <div class="w-7 h-7 bg-blue-50 text-[#2563EB] rounded-full flex items-center justify-center flex-shrink-0">
                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path></svg>
                         </div>
-                        <p class="text-[11px] font-bold text-gray-500">Total Tagihan</p>
+                        <p class="text-[12px] font-bold text-gray-500">Total Tagihan</p>
                     </div>
                     <p class="text-[14px] font-bold text-gray-900">{{ Format::rupiah($stats['total_tagihan'] ?? 0) }}</p>
                 </div>
                 
                 <div class="border border-gray-100 rounded-2xl p-4 bg-white shadow-sm flex flex-col justify-center space-y-2">
                     <div class="flex items-center space-x-2">
-                        <div class="w-7 h-7 bg-[#ECFDF5] text-[#10B981] rounded-full flex items-center justify-center flex-shrink-0">
+                        <div class="w-7 h-7 bg-[#ECFDF5] text-[#047857] rounded-full flex items-center justify-center flex-shrink-0">
                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path></svg>
                         </div>
-                        <p class="text-[11px] font-bold text-gray-500">Sudah Dibayar</p>
+                        <p class="text-[12px] font-bold text-gray-500">Sudah Dibayar</p>
                     </div>
                     <p class="text-[14px] font-bold text-gray-900">{{ Format::rupiah($stats['sudah_dibayar'] ?? 0) }}</p>
                 </div>
                 
                 <div class="border border-gray-100 rounded-2xl p-4 bg-white shadow-sm flex flex-col justify-center space-y-2">
                     <div class="flex items-center space-x-2">
-                        <div class="w-7 h-7 bg-[#FFF7ED] text-[#F59E0B] rounded-full flex items-center justify-center flex-shrink-0">
+                        <div class="w-7 h-7 bg-[#FFF7ED] text-[#B45309] rounded-full flex items-center justify-center flex-shrink-0">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <p class="text-[11px] font-bold text-gray-500">Sisa Tagihan</p>
+                        <p class="text-[12px] font-bold text-gray-500">Sisa Tagihan</p>
                     </div>
                     <p class="text-[14px] font-bold text-gray-900">{{ Format::rupiah($stats['sisa_tagihan'] ?? 0) }}</p>
                 </div>
@@ -99,22 +99,22 @@
                     'from' => 'toko',
                     'from_sales' => request('from') === 'sales' ? request('sales_id') : null,
                 ])) }}" class="flex items-center border border-gray-100 rounded-2xl p-4 bg-white shadow-sm hover:shadow-md transition">
-                    <div class="w-10 h-10 {{ $faktur->status == 'lunas' ? 'bg-[#ECFDF5] text-[#10B981]' : 'bg-[#EBF1FF] text-[#2563EB]' }} rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
+                    <div class="w-10 h-10 {{ $faktur->status == 'lunas' ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#EBF1FF] text-[#2563EB]' }} rounded-lg flex items-center justify-center flex-shrink-0 mr-4">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
                     </div>
                     <div class="flex-grow">
                         <h3 class="text-[14px] font-bold text-gray-900">{{ $faktur->nomor_faktur }}</h3>
-                        <p class="text-[11px] text-gray-500 mt-0.5">{{ \Carbon\Carbon::parse($faktur->tanggal_nota)->translatedFormat('d M Y') }}</p>
+                        <p class="text-[12px] text-gray-500 mt-0.5">{{ \Carbon\Carbon::parse($faktur->tanggal_nota)->translatedFormat('d M Y') }}</p>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-md {{ $faktur->status == 'lunas' ? 'bg-[#ECFDF5] text-[#10B981]' : 'bg-[#FFF7ED] text-[#F59E0B]' }}">
+                        <span class="text-[12px] font-bold px-2.5 py-1 rounded-md {{ $faktur->status == 'lunas' ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FFF7ED] text-[#B45309]' }}">
                             {{ $faktur->status == 'lunas' ? 'Lunas' : 'Belum Lunas' }}
                         </span>
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                     </div>
                 </a>
                 @empty
-                <div class="text-center py-6 text-gray-400 text-[12px]">Belum ada riwayat nota.</div>
+                <div class="text-center py-6 text-gray-500 text-[12px]">Belum ada riwayat nota.</div>
                 @endforelse
             </div>
 

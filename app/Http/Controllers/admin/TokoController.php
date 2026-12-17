@@ -23,13 +23,14 @@ class TokoController extends Controller
         $admin = Auth::user();
 
         $search = $request->query('q');
+        $search = is_string($search) ? trim($search) : null;
 
         // Admin hanya boleh melihat toko yang dia tambahkan sendiri.
         $tokos = Toko::ownedByAdmin($admin)
             ->when(is_string($search) && $search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
-                    $q->where('nama_toko', 'ILIKE', "%{$search}%")
-                        ->orWhereHas('fakturs', fn ($fakturQuery) => $fakturQuery->where('nomor_faktur', 'ILIKE', "%{$search}%"));
+                    $q->whereLike('nama_toko', "%{$search}%")
+                        ->orWhereHas('fakturs', fn ($fakturQuery) => $fakturQuery->whereLike('nomor_faktur', "%{$search}%"));
                 });
             })
             ->withCount(['fakturs as faktur_count' => fn ($q) => $q->forAdmin($admin)])

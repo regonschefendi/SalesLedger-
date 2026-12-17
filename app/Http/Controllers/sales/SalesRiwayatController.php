@@ -20,13 +20,16 @@ class SalesRiwayatController extends Controller
 
         // Filter search bar
         if ($request->filled('q')) {
-            $search = $request->q;
-            $query->where(function ($q) use ($search) {
-                $q->where('fakturs.nomor_faktur', 'ILIKE', "%{$search}%")
-                    ->orWhereHas('toko', function ($qToko) use ($search) {
-                        $qToko->where('nama_toko', 'ILIKE', "%{$search}%");
-                    });
-            });
+            $search = is_string($request->q) ? trim($request->q) : '';
+
+            if ($search !== '') {
+                $query->where(function ($q) use ($search) {
+                    $q->whereLike('fakturs.nomor_faktur', "%{$search}%")
+                        ->orWhereHas('toko', function ($qToko) use ($search) {
+                            $qToko->whereLike('nama_toko', "%{$search}%");
+                        });
+                });
+            }
         }
 
         // Filter status (Lunas / Belum Lunas)
@@ -87,10 +90,17 @@ class SalesRiwayatController extends Controller
     {
         $faktur = Faktur::forSales(Auth::user())->findOrFail($id);
 
+        if ($faktur->status === 'lunas') {
+            return redirect()->route('sales.riwayat.show', $id)->with('error', 'Faktur sudah lunas.');
+        }
+
         $request->validate([
-            'tanggal_pembayaran' => 'required|date',
+            'tanggal_pembayaran' => 'required|date|before_or_equal:today',
             'nominal_pembayaran' => 'required|numeric|min:1',
-            'metode_pembayaran' => 'required|string',
+            'metode_pembayaran' => 'required|in:Cash,Transfer',
+        ], [
+            'tanggal_pembayaran.before_or_equal' => 'Tanggal pembayaran tidak boleh melebihi hari ini.',
+            'metode_pembayaran.in' => 'Metode pembayaran tidak valid.',
         ]);
 
         // Hitung total dibayar yang baru (Pembayaran lama + Nominal baru)

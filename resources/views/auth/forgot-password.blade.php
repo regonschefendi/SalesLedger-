@@ -28,7 +28,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1 pl-1">Email Terdaftar</label>
                     <input type="email" id="email-input" name="email" placeholder="contoh@gmail.com" required 
-                           class="w-full bg-[#F3F4F6] border-0 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-400">
+                           class="w-full bg-[#F3F4F6] border-0 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-500">
                 </div>
 
                 <div class="text-center pt-2">
@@ -43,19 +43,19 @@
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1 pl-1 text-center">Kode OTP (Cek Email)</label>
                     <input type="text" name="otp" maxlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" placeholder="000000" required 
-                           class="w-full bg-[#F3F4F6] border-0 rounded-2xl px-4 py-4 text-center text-2xl font-bold tracking-[10px] focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-300">
+                           class="w-full bg-[#F3F4F6] border-0 rounded-2xl px-4 py-4 text-center text-2xl font-bold tracking-[10px] focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-500">
                 </div>
 
                 <div class="pt-2">
                     <label class="block text-xs font-semibold text-gray-700 mb-1 pl-1">Kata Sandi Baru</label>
                     <input type="password" name="password" placeholder="Minimal 8 karakter" required 
-                           class="w-full bg-[#F3F4F6] border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-400">
+                           class="w-full bg-[#F3F4F6] border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-500">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1 pl-1">Konfirmasi Kata Sandi Baru</label>
                     <input type="password" name="confirm_password" placeholder="Ketik ulang kata sandi" required
-                           class="w-full bg-[#F3F4F6] border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-400">
+                           class="w-full bg-[#F3F4F6] border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-500">
                 </div>
 
                 <div class="text-center pt-4">

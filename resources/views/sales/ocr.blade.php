@@ -18,7 +18,7 @@
             />
         </div>
 
-        <div class="px-5 pt-5 overflow-y-auto flex-grow relative">
+        <main class="px-5 pt-5 overflow-y-auto flex-grow relative">
 
             <div id="view-review" class="space-y-4 pb-10 block">
                 <div class="flex items-center space-x-3 bg-[#ECFDF5] border border-[#10B981]/30 p-3.5 rounded-xl">
@@ -26,20 +26,20 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
                     </div>
                     <div>
-                        <p class="text-[12px] font-bold text-[#10B981]">Nota berhasil dipindai</p>
-                        <p class="text-[10px] text-gray-500">Data toko bisa diubah sebelum disimpan.</p>
+                        <p class="text-[12px] font-bold text-[#047857]">Nota berhasil dipindai</p>
+                        <p class="text-[12px] text-gray-500">Data toko bisa diubah sebelum disimpan.</p>
                     </div>
                 </div>
 
                 <div class="relative z-50">
-                    <label class="block text-[12px] font-bold text-gray-900 mb-1.5">Pilih Toko Pelanggan</label>
+                    <label for="input-nama" class="block text-[12px] font-bold text-gray-900 mb-1.5">Pilih Toko Pelanggan</label>
                     <div class="relative">
-                        <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         
                         <input type="text" id="input-nama" onkeyup="searchTokoProcess(this.value)" autocomplete="off" placeholder="Ketik nama toko..." class="w-full border-2 border-blue-100 bg-blue-50/30 rounded-2xl pl-10 pr-10 py-3 text-[13px] font-bold text-gray-900 focus:ring-0 focus:border-[#0F47A1] transition outline-none">
                         
-                        <button id="btn-clear-toko" type="button" onclick="clearTokoSelection()" class="hidden absolute right-3.5 top-3.5 text-red-500 hover:text-red-700">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        <button id="btn-clear-toko" type="button" onclick="clearTokoSelection()" aria-label="Hapus pilihan toko" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center text-red-600 hover:text-red-700">
+                            <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
                         </button>
                     </div>
                     
@@ -49,7 +49,7 @@
                 </div>
 
                 <div class="flex justify-center my-2">
-                    <span id="badge-status" class="bg-[#FFF7ED] text-[#F59E0B] border border-[#F59E0B]/20 text-[13px] font-bold px-4 py-1.5 rounded-md">Belum Lunas</span>
+                    <span id="badge-status" class="bg-[#FFF7ED] text-[#B45309] border border-[#F59E0B]/20 text-[13px] font-bold px-4 py-1.5 rounded-md">Belum Lunas</span>
                 </div>
 
                 <div class="border border-gray-100 rounded-2xl p-5 shadow-sm bg-white space-y-4">
@@ -70,45 +70,44 @@
                         <span id="txt-tagihan" class="text-[14px] font-bold text-[#0F47A1] text-right">Rp0</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
-                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span class="text-[13px] font-bold">Sudah Dibayar</span></div>
-                        <span id="txt-dibayar" class="text-[14px] font-bold text-[#10B981] text-right">Rp0</span>
+                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#047857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span class="text-[13px] font-bold">Sudah Dibayar</span></div>
+                        <span id="txt-dibayar" class="text-[14px] font-bold text-[#047857] text-right">Rp0</span>
                     </div>
                     <div class="flex justify-between items-center">
-                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><span class="text-[13px] font-bold">Sisa Tagihan</span></div>
-                        <span id="txt-sisa" class="text-[14px] font-bold text-[#F59E0B] text-right">Rp0</span>
+                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#B45309]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><span class="text-[13px] font-bold">Sisa Tagihan</span></div>
+                        <span id="txt-sisa" class="text-[14px] font-bold text-[#B45309] text-right">Rp0</span>
                     </div>
                 </div>
 
-                <div id="alert-metode" class="flex items-center justify-center space-x-2 text-[#2563EB] text-[12px] font-medium pt-1">
-                    <div class="w-4 h-4 border border-[#2563EB] rounded-full flex items-center justify-center font-bold text-[10px]">!</div>
+                <div id="alert-metode" role="status" class="flex items-center justify-center space-x-2 text-[#2563EB] text-[12px] font-medium pt-1">                    <div class="w-4 h-4 border border-[#2563EB] rounded-full flex items-center justify-center font-bold text-[12px]">!</div>
                     <span>Pilih Metode Pembayaran</span>
                 </div>
                 
-                <div id="alert-toko-review" class="hidden flex items-center justify-center space-x-2 text-red-500 text-[12px] font-medium pt-1">
-                    <div class="w-4 h-4 border border-red-500 rounded-full flex items-center justify-center font-bold text-[10px]">!</div>
+                <div id="alert-toko-review" role="alert" class="hidden flex items-center justify-center space-x-2 text-red-600 text-[12px] font-medium pt-1">
+                    <div class="w-4 h-4 border border-red-500 rounded-full flex items-center justify-center font-bold text-[12px]">!</div>
                     <span id="alert-toko-msg">Toko tidak ditemukan. Klik Ubah Faktur.</span>
                 </div>
 
                 <div class="border border-gray-100 rounded-2xl p-4 bg-white shadow-sm">
                     <p class="text-[12px] font-bold text-gray-900 mb-3 flex items-center"><svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 022 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>Metode Pembayaran</p>
                     <div class="flex justify-center space-x-8">
-                        <label class="flex items-center space-x-2 cursor-pointer select-none">
+                        <label class="flex items-center space-x-2 cursor-pointer select-none min-h-11">
                             <input type="radio" name="review_metode" value="Cash" onchange="setMetodePembayaran(this.value)" class="w-4 h-4 text-[#0F47A1] focus:ring-[#0F47A1]">
-                            <span class="text-[13px] font-semibold text-gray-800 flex items-center">💵 Tunai</span>
+                            <span class="text-[13px] font-semibold text-gray-800 flex items-center">Tunai</span>
                         </label>
-                        <label class="flex items-center space-x-2 cursor-pointer select-none">
+                        <label class="flex items-center space-x-2 cursor-pointer select-none min-h-11">
                             <input type="radio" name="review_metode" value="Transfer" onchange="setMetodePembayaran(this.value)" class="w-4 h-4 text-[#0F47A1] focus:ring-[#0F47A1]">
-                            <span class="text-[13px] font-semibold text-gray-800 flex items-center">💳 Transfer</span>
+                            <span class="text-[13px] font-semibold text-gray-800 flex items-center">Transfer</span>
                         </label>
                     </div>
                 </div>
 
                 <div class="space-y-3 pt-2">
-                    <button onclick="switchView('edit')" class="w-full bg-white border-2 border-[#0F47A1] text-[#0F47A1] hover:bg-gray-50 font-semibold py-3.5 rounded-full transition duration-200 text-[14px]">Ubah Faktur</button>
-                    <button id="btn-save-database" disabled class="w-full bg-slate-400 text-white font-semibold py-3.5 rounded-full shadow-md transition duration-200 text-[14px] cursor-not-allowed">Simpan Data</button>
+                    <button type="button" onclick="switchView('edit')" class="w-full bg-white border-2 border-[#0F47A1] text-[#0F47A1] hover:bg-gray-50 font-semibold py-3.5 rounded-full transition duration-200 text-[14px]">Ubah Faktur</button>
+                    <button type="button" id="btn-save-database" disabled class="w-full bg-slate-400 text-white font-semibold py-3.5 rounded-full shadow-md transition duration-200 text-[14px] cursor-not-allowed">Simpan Data</button>
                 </div>
 
-                <p class="text-center text-[10px] text-gray-400 mt-2"><span class="text-[#10B981]">✓</span> Periksa data terlebih dahulu sebelum menyimpan.</p>
+                <p class="text-center text-[12px] text-gray-500 mt-2"><span class="text-[#047857]">✓</span> Periksa data terlebih dahulu sebelum menyimpan.</p>
             </div>
 
             <div id="view-edit" class="hidden space-y-4 pb-10">
@@ -119,19 +118,19 @@
 
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-[12px] font-bold text-gray-900 mb-1.5">Nomor Faktur</label>
+                        <label for="input-nofaktur" class="block text-[12px] font-bold text-gray-900 mb-1.5">Nomor Faktur</label>
                         <div class="relative">
-                            <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             <input type="text" id="input-nofaktur" class="w-full border border-gray-200 rounded-2xl pl-10 pr-4 py-3 text-[13px] font-medium focus:ring-2 focus:ring-[#0F47A1] focus:outline-none">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-[12px] font-bold text-gray-900 mb-1.5">Tanggal Faktur</label>
+                        <label for="tanggal_faktur" class="block text-[12px] font-bold text-gray-900 mb-1.5">Tanggal Faktur</label>
                         <div class="relative">
                             <!-- Icon Kalender -->
                             <div>
-                                <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                             </div>
                             <!-- Input Field Flatpickr -->
                             <input type="text" id="tanggal_faktur" name="tanggal_faktur" required
@@ -140,25 +139,25 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[12px] font-bold text-gray-900 mb-1.5">Total Tagihan (Angka)</label>
-                        <div class="relative"><svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                        <input type="number" id="input-tagihan" oninput="calcSisaEdit()" class="w-full border border-gray-200 rounded-2xl pl-10 pr-4 py-3 text-[13px] font-medium focus:ring-2 focus:ring-[#0F47A1] focus:outline-none"></div>
+                        <label for="input-tagihan" class="block text-[12px] font-bold text-gray-900 mb-1.5">Total Tagihan (Angka)</label>
+                        <div class="relative"><svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                        <input type="number" id="input-tagihan" inputmode="numeric" min="0" oninput="calcSisaEdit()" class="w-full border border-gray-200 rounded-2xl pl-10 pr-4 py-3 text-[13px] font-medium focus:ring-2 focus:ring-[#0F47A1] focus:outline-none"></div>
                     </div>
                     <div>
-                        <label class="block text-[12px] font-bold text-gray-900 mb-1.5">Pembayaran Awal (Angka)</label>
-                        <div class="relative"><svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        <input type="number" id="input-dibayar" oninput="calcSisaEdit()" class="w-full border border-gray-200 rounded-2xl pl-10 pr-4 py-3 text-[13px] font-medium focus:ring-2 focus:ring-[#0F47A1] focus:outline-none"></div>
+                        <label for="input-dibayar" class="block text-[12px] font-bold text-gray-900 mb-1.5">Pembayaran Awal (Angka)</label>
+                        <div class="relative"><svg class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <input type="number" id="input-dibayar" inputmode="numeric" min="0" oninput="calcSisaEdit()" class="w-full border border-gray-200 rounded-2xl pl-10 pr-4 py-3 text-[13px] font-medium focus:ring-2 focus:ring-[#0F47A1] focus:outline-none"></div>
                     </div>
                     <div>
-                        <label class="block text-[12px] font-bold text-gray-900 mb-1.5">Sisa Tagihan</label>
-                        <div class="relative"><svg class="w-4 h-4 absolute left-3.5 top-3.5 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 022 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                        <input type="text" id="input-sisa" disabled class="w-full border border-gray-200 bg-gray-50 text-[#F59E0B] rounded-2xl pl-10 pr-4 py-3 text-[13px] font-bold"></div>
+                        <label for="input-sisa" class="block text-[12px] font-bold text-gray-900 mb-1.5">Sisa Tagihan</label>
+                        <div class="relative"><svg class="w-4 h-4 absolute left-3.5 top-3.5 text-[#B45309]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 022 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <input type="text" id="input-sisa" disabled class="w-full border border-gray-200 bg-gray-50 text-[#B45309] rounded-2xl pl-10 pr-4 py-3 text-[13px] font-bold"></div>
                     </div>
                 </div>
 
                 <div class="space-y-3 pt-2">
-                    <button onclick="saveEdit()" class="w-full bg-[#0F47A1] hover:bg-blue-900 text-white font-semibold py-3.5 rounded-full shadow-md transition duration-200 text-[14px]">Simpan Perubahan</button>
-                    <button onclick="switchView('review')" class="w-full bg-white border-2 border-[#0F47A1] text-[#0F47A1] hover:bg-gray-50 font-semibold py-3.5 rounded-full transition duration-200 text-[14px]">Batal</button>
+                    <button type="button" onclick="saveEdit()" class="w-full bg-[#0F47A1] hover:bg-blue-900 text-white font-semibold py-3.5 rounded-full shadow-md transition duration-200 text-[14px]">Simpan Perubahan</button>
+                    <button type="button" onclick="switchView('review')" class="w-full bg-white border-2 border-[#0F47A1] text-[#0F47A1] hover:bg-gray-50 font-semibold py-3.5 rounded-full transition duration-200 text-[14px]">Batal</button>
                 </div>
             </div>
 
@@ -172,7 +171,7 @@
 
                 <div class="w-full border border-gray-100 rounded-2xl p-5 shadow-sm bg-white space-y-4 mb-8">
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
-                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg><span class="text-[13px] font-bold">Nama Toko</span></div>
+                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg><span class="text-[13px] font-bold">Nama Toko</span></div>
                         <span id="success-nama" class="text-[13px] font-bold text-gray-900 text-right">-</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
@@ -194,16 +193,16 @@
                         <span id="success-tagihan" class="text-[14px] font-bold text-[#0F47A1] text-right">Rp0</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
-                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span class="text-[13px] font-bold">Sudah Dibayar</span></div>
-                        <span id="success-dibayar" class="text-[14px] font-bold text-[#10B981] text-right">Rp0</span>
+                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#047857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span class="text-[13px] font-bold">Sudah Dibayar</span></div>
+                        <span id="success-dibayar" class="text-[14px] font-bold text-[#047857] text-right">Rp0</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
-                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 022 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><span class="text-[13px] font-bold">Sisa Tagihan</span></div>
-                        <span id="success-sisa" class="text-[14px] font-bold text-[#F59E0B] text-right">Rp0</span>
+                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#B45309]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 022 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><span class="text-[13px] font-bold">Sisa Tagihan</span></div>
+                        <span id="success-sisa" class="text-[14px] font-bold text-[#B45309] text-right">Rp0</span>
                     </div>
                     <div class="flex justify-between items-center pt-1">
-                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span class="text-[13px] font-bold">Status</span></div>
-                        <span id="success-status-badge" class="text-[11px] font-bold px-3 py-1 rounded">Belum Lunas</span>
+                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#B45309]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span class="text-[13px] font-bold">Status</span></div>
+                        <span id="success-status-badge" class="text-[12px] font-bold px-3 py-1 rounded">Belum Lunas</span>
                     </div>
                 </div>
 
@@ -213,47 +212,16 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                             <span>Lihat Invoice</span>
                         </a>
-                        <a id="success-download-invoice" href="#" class="flex items-center justify-center space-x-2 bg-white border border-[#10B981] text-[#10B981] hover:bg-emerald-50 font-semibold py-4 rounded-full shadow-sm transition duration-200 text-[14px]">
+                        <a id="success-download-invoice" href="#" class="flex items-center justify-center space-x-2 bg-white border border-[#10B981] text-[#047857] hover:bg-emerald-50 font-semibold py-4 rounded-full shadow-sm transition duration-200 text-[14px]">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             <span>Unduh Invoice</span>
                         </a>
                     </div>
-                    <button onclick="togglePhotoModal(true)" class="w-full bg-white border border-[#0F47A1] text-[#0F47A1] hover:bg-blue-50 font-semibold py-4 rounded-full shadow-sm transition duration-200 text-[14px]">Lihat Foto Faktur</button>
-                    <button onclick="finishProcess()" class="w-full bg-[#0F47A1] hover:bg-blue-900 text-white font-semibold py-4 rounded-full shadow-md transition duration-200 text-[14px]">Selesai</button>
+                    <button type="button" onclick="finishProcess()" class="w-full bg-[#0F47A1] hover:bg-blue-900 text-white font-semibold py-4 rounded-full shadow-md transition duration-200 text-[14px]">Selesai</button>
                 </div>
             </div>
 
-        </div>
-    </div>
-
-    <div id="modal-photo" class="fixed inset-0 z-[60] hidden justify-center bg-black/50 backdrop-blur-sm">
-        <div class="w-full max-w-md bg-white flex flex-col h-full shadow-2xl relative">
-            
-            <div class="px-6 pt-12 pb-4 flex items-center border-b border-gray-100 bg-white">
-                <button onclick="togglePhotoModal(false)" class="text-[#0F47A1] hover:text-blue-900 transition p-2 -ml-2">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-                </button>
-                <h1 class="text-[18px] font-bold text-gray-900 flex-grow text-center pr-8">Foto Nota</h1>
-            </div>
-            
-            <div class="flex-grow p-5 bg-gray-100 flex items-center justify-center overflow-hidden relative">
-                
-                <div id="loading-image" class="absolute text-[13px] font-bold text-gray-400 flex flex-col items-center">
-                    <svg class="w-8 h-8 mb-2 animate-spin text-[#0F47A1]" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                    Memuat Foto...
-                </div>
-
-                <img id="preview-image" src="" alt="Faktur" 
-                     class="max-w-full max-h-full rounded-xl shadow-md object-contain relative z-10 hidden"
-                     onload="document.getElementById('loading-image').classList.add('hidden'); this.classList.remove('hidden');"
-                     onerror="this.classList.add('hidden'); document.getElementById('loading-image').innerHTML = '⚠️ Gagal memuat gambar.<br><span class=\'text-[10px] font-normal\'>Tautan tidak valid atau file terhapus.</span>';">
-            </div>
-            
-            <div class="p-6 bg-white space-y-3 pb-8">
-                <button onclick="togglePhotoModal(false)" class="w-full bg-[#0F47A1] hover:bg-blue-900 text-white font-semibold py-3.5 rounded-full shadow-md transition duration-200 text-[14px]">Kembali</button>
-            </div>
-            
-        </div>
+        </main>
     </div>
 
     @include('partials.loading')
@@ -269,7 +237,6 @@
             sisa_tagihan: 0,
             metode_bayar: ''
         };
-        let savedFotoUrl = '';
         let savedInvoiceUrl = '';
         let savedInvoiceDownloadUrl = '';
         let tanggalPicker = null;
@@ -338,16 +305,11 @@
                     // Ganti teks banner biru di halaman edit biar relevan
                     const editBanner = document.querySelector('#view-edit .bg-blue-50 p');
                     if(editBanner) {
-                        editBanner.innerText = "Mode Input Manual: Silakan isi nomor faktur dan total tagihan dari foto.";
+                        editBanner.innerText = "Mode input manual: isi nomor faktur dan total tagihan dari nota.";
                     }
                     
                     // Langsung otomatis buka form edit tanpa harus klik "Ubah Faktur"
                     switchView('edit');
-                    
-                    // Kasih info ringan ke user
-                    setTimeout(() => {
-                        alert("Silakan ketik data faktur, foto bukti nota tetap aman terlampir.");
-                    }, 300);
                 } else if (currentData.nama_toko !== '') {
                     // Nama toko hasil AI dicocokkan otomatis ke daftar toko admin.
                     document.getElementById('input-nama').value = currentData.nama_toko;
@@ -440,50 +402,6 @@
             checkSaveButton();
         }
 
-        // FUNGSI KONVERSI BASE64 KE BLOB
-        function base64ToBlob(base64Data, contentType = 'image/png') {
-            const base64Clean = base64Data.indexOf('base64,') !== -1
-                ? base64Data.split('base64,')[1]
-                : base64Data;
-            const byteCharacters = atob(base64Clean);
-            const byteArrays = [];
-            for (let offset = 0; offset < byteCharacters.length; offset += 512) {
-                const slice = byteCharacters.slice(offset, offset + 512);
-                const byteNumbers = new Array(slice.length);
-                for (let i = 0; i < slice.length; i++) {
-                    byteNumbers[i] = slice.charCodeAt(i);
-                }
-                byteArrays.push(new Uint8Array(byteNumbers));
-            }
-            return new Blob(byteArrays, {type: contentType});
-        }
-
-        // FUNGSI PREVIEW MODAL
-        function togglePhotoModal(show = true) {
-            const modal = document.getElementById('modal-photo');
-            const imgEl = document.getElementById('preview-image');
-            const loaderEl = document.getElementById('loading-image');
-
-            if (!modal) return;
-
-            if (show) {
-                if (savedFotoUrl) {
-                    imgEl.classList.add('hidden');
-                    if (loaderEl) loaderEl.classList.remove('hidden');
-
-                    imgEl.src = savedFotoUrl;
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
-                } else {
-                    alert("Foto faktur sedang diproses atau tidak tersedia.");
-                }
-            } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                setTimeout(() => { imgEl.src = ""; }, 300);
-            }
-        }
-
         // --- FUNGSI-FUNGSI LOGIKA UI LAINNYA ---
         function updateCalculations() {
             currentData.sisa_tagihan = Math.max(0, currentData.total_tagihan - currentData.total_dibayar);
@@ -540,7 +458,7 @@
                             nama.textContent = toko.nama_toko || '-';
 
                             const alamat = document.createElement('p');
-                            alamat.className = 'text-[10px] text-gray-400 truncate';
+                            alamat.className = 'text-[12px] text-gray-500 truncate';
                             alamat.textContent = toko.alamat || 'Alamat belum diisi';
 
                             item.appendChild(nama);
@@ -558,7 +476,7 @@
                     console.error(e);
 
                     if (requestId === searchRequestId) {
-                        listToko.innerHTML = '<li class="p-3 text-[12px] text-red-500 text-center">Gagal memuat daftar toko. Coba lagi.</li>';
+                        listToko.innerHTML = '<li class="p-3 text-[12px] text-red-600 text-center">Gagal memuat daftar toko. Coba lagi.</li>';
                         dropdown.classList.remove('hidden');
                     }
                 }
@@ -581,10 +499,10 @@
 
             const badge = document.getElementById('badge-status');
             if (currentData.sisa_tagihan === 0 && currentData.total_tagihan > 0) {
-                badge.className = "bg-[#ECFDF5] text-[#10B981] border border-[#10B981]/20 text-[13px] font-bold px-4 py-1.5 rounded-md";
+                badge.className = "bg-[#ECFDF5] text-[#047857] border border-[#10B981]/20 text-[13px] font-bold px-4 py-1.5 rounded-md";
                 badge.innerText = "Lunas";
             } else {
-                badge.className = "bg-[#FFF7ED] text-[#F59E0B] border border-[#F59E0B]/20 text-[13px] font-bold px-4 py-1.5 rounded-md";
+                badge.className = "bg-[#FFF7ED] text-[#B45309] border border-[#F59E0B]/20 text-[13px] font-bold px-4 py-1.5 rounded-md";
                 badge.innerText = "Belum Lunas";
             }
         }
@@ -628,10 +546,10 @@
 
                 const badge = document.getElementById('success-status-badge');
                 if (currentData.sisa_tagihan === 0 && currentData.total_tagihan > 0) {
-                    badge.className = "text-[#10B981] bg-[#ECFDF5] text-[11px] font-bold px-3 py-1 rounded";
+                    badge.className = "text-[#047857] bg-[#ECFDF5] text-[12px] font-bold px-3 py-1 rounded";
                     badge.innerText = "Lunas";
                 } else {
-                    badge.className = "text-[#F59E0B] bg-[#FFF7ED] text-[11px] font-bold px-3 py-1 rounded";
+                    badge.className = "text-[#B45309] bg-[#FFF7ED] text-[12px] font-bold px-3 py-1 rounded";
                     badge.innerText = "Belum Lunas";
                 }
 
@@ -725,32 +643,10 @@
                 return;
             }
 
-            if (typeof Loading !== 'undefined') Loading.show('Memproses dan mengunggah foto...');
+            if (typeof Loading !== 'undefined') Loading.show('Menyimpan data faktur...');
             btn.disabled = true;
 
             try {
-                const ocrImage = safeSessionGet('ocrImage');
-
-                // Pengecekan ketat memori foto
-                if (!ocrImage || ocrImage.length < 100) {
-                    alert("Foto tidak ditemukan di memori! Silakan kembali dan ulangi proses pindai.");
-                    return;
-                }
-
-                let fotoBlob;
-
-                try {
-                    // Foto sudah dikompres saat proses pindai, jadi cukup
-                    // dikonversi ke Blob tanpa dikompres ulang.
-                    fotoBlob = base64ToBlob(ocrImage, 'image/jpeg');
-                } catch (e) {
-                    throw new Error('Foto di memori rusak. Silakan ulangi proses pindai.');
-                }
-
-                if (!fotoBlob || fotoBlob.size < 100) {
-                    throw new Error('Foto di memori rusak. Silakan ulangi proses pindai.');
-                }
-
                 const formData = new FormData();
                 formData.append('toko_id', currentData.toko_id);
                 formData.append('nomor_faktur', currentData.nomor_faktur);
@@ -758,7 +654,6 @@
                 formData.append('total_tagihan', currentData.total_tagihan);
                 formData.append('total_dibayar', currentData.total_dibayar);
                 formData.append('metode_bayar', currentData.metode_bayar);
-                formData.append('foto_file', fotoBlob, 'bukti_faktur.jpg');
 
                 const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
                 const timeoutId = controller ? setTimeout(() => controller.abort(), 90000) : null;
@@ -790,7 +685,6 @@
                 }
 
                 if (response.ok && result && result.success) {
-                    savedFotoUrl = result.foto_url;
                     savedInvoiceUrl = result.invoice_url || (result.faktur_id ? `/sales/riwayat/${result.faktur_id}/invoice` : '');
                     savedInvoiceDownloadUrl = result.invoice_download_url || (savedInvoiceUrl ? `${savedInvoiceUrl}/download` : '');
                     switchView('success');
@@ -814,7 +708,6 @@
         function finishProcess() {
             try {
                 sessionStorage.removeItem('ocrData');
-                sessionStorage.removeItem('ocrImage');
             } catch (e) {
                 console.error(e);
             }

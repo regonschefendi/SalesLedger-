@@ -14,17 +14,17 @@
                 <p class="text-[13px] text-gray-500 mt-1">Pantau laporan hari ini</p>
             </div>
             <div class="flex items-center space-x-3">
-                <a href="{{ route('notifications.index') }}" class="relative w-10 h-10 bg-white rounded-full border border-gray-200 flex items-center justify-center text-gray-800 shadow-sm hover:bg-gray-50 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                <a href="{{ route('notifications.index') }}" aria-label="Notifikasi" class="relative w-11 h-11 bg-white rounded-full border border-gray-200 flex items-center justify-center text-gray-800 shadow-sm hover:bg-gray-50 transition">
+                    <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
                     @if(($unread_notifications ?? 0) > 0)
-                        <span class="absolute -top-2 -right-2 z-20 min-w-[20px] h-5 px-1 bg-red-500 text-white text-[10px] font-bold leading-none rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                        <span class="absolute -top-2 -right-2 z-20 min-w-[20px] h-5 px-1 bg-red-500 text-white text-[12px] font-bold leading-none rounded-full flex items-center justify-center border-2 border-white shadow-sm" aria-label="{{ $unread_notifications }} notifikasi belum dibaca">
                             {{ $unread_notifications > 99 ? '99+' : $unread_notifications }}
                         </span>
                     @endif
                 </a>
                 
-                <a href="{{ route('admin.profile.index') }}" class="w-10 h-10 bg-white rounded-full border border-gray-200 flex items-center justify-center text-gray-800 shadow-sm hover:bg-gray-50 transition">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                <a href="{{ route('admin.profile.index') }}" aria-label="Profil" class="w-11 h-11 bg-white rounded-full border border-gray-200 flex items-center justify-center text-gray-800 shadow-sm hover:bg-gray-50 transition">
+                    <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
                 </a>
             </div>
         </div>
@@ -54,7 +54,7 @@
                 <div class="grid grid-cols-2 gap-3 mb-3">
                     <div class="border border-gray-100 rounded-2xl p-4 shadow-sm bg-white">
                         <div class="flex items-center space-x-2 mb-2">
-                            <div class="w-7 h-7 bg-[#ECFDF5] rounded-md flex items-center justify-center text-[#10B981]">
+                            <div class="w-7 h-7 bg-[#ECFDF5] rounded-md flex items-center justify-center text-[#047857]">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             </div>
                             <p class="text-[12px] text-gray-800 font-semibold">Total Tagihan</p>
@@ -73,7 +73,7 @@
                 </div>
 
                 <div class="border border-gray-100 rounded-2xl p-4 shadow-sm bg-white flex items-center">
-                    <div class="w-10 h-10 bg-[#FFF7ED] rounded-full flex items-center justify-center mr-4 text-[#F59E0B]">
+                    <div class="w-10 h-10 bg-[#FFF7ED] rounded-full flex items-center justify-center mr-4 text-[#B45309]">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     </div>
                     <div>
@@ -88,7 +88,7 @@
                 <div class="border border-gray-100 rounded-2xl p-4 shadow-sm bg-white">
                     <div class="grid grid-cols-2">
                         <div class="flex items-center">
-                            <div class="w-10 h-10 bg-[#ECFDF5] rounded-full flex items-center justify-center text-[#10B981] mr-3">
+                            <div class="w-10 h-10 bg-[#ECFDF5] rounded-full flex items-center justify-center text-[#047857] mr-3">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
                             </div>
                             <div>
@@ -97,7 +97,7 @@
                             </div>
                         </div>
                         <div class="flex items-center border-l border-gray-100 pl-4">
-                            <div class="w-10 h-10 bg-[#FFF7ED] rounded-full flex items-center justify-center text-[#F59E0B] mr-3">
+                            <div class="w-10 h-10 bg-[#FFF7ED] rounded-full flex items-center justify-center text-[#B45309] mr-3">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             </div>
                             <div>
@@ -112,7 +112,7 @@
             <div class="border border-gray-100 rounded-2xl p-5 shadow-sm bg-white mt-4">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-[14px] font-bold text-gray-900">Riwayat Terbaru</h2>
-                    <a href="#" class="text-[12px] font-bold text-[#2563EB]">Lihat Semua</a>
+                    <a href="{{ route('admin.pembukuan.index') }}" class="text-[13px] font-bold text-[#2563EB]">Lihat Semua</a>
                 </div>
                 
                 @if(count($riwayat) > 0)
@@ -122,13 +122,13 @@
                             <div>
                                 <p class="text-[13px] font-bold text-gray-900">{{ $item->toko_name ?? '-' }}</p>
                                 <div class="flex items-center space-x-1 mt-0.5">
-                                    <svg class="w-3 h-3 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
-                                    <p class="text-[10px] text-gray-500 font-medium">{{ $item->sales_name ?? 'Sales' }} • {{ \Carbon\Carbon::parse($item->created_at)->format('H:i') }}</p>
+                                    <svg class="w-3 h-3 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                                    <p class="text-[12px] text-gray-500 font-medium">{{ $item->sales_name ?? 'Sales' }} • {{ \Carbon\Carbon::parse($item->created_at)->format('H:i') }}</p>
                                 </div>
                             </div>
                             <div class="text-right">
-                                <p class="text-[13px] font-bold text-[#10B981]">{{ Format::rupiah($item->total_tagihan) }}</p>
-                                <p class="text-[10px] font-bold {{ $item->status == 'lunas' ? 'text-[#10B981]' : 'text-[#F59E0B]' }} mt-0.5">{{ strtoupper(str_replace('_', ' ', $item->status)) }}</p>
+                                <p class="text-[13px] font-bold text-[#047857]">{{ Format::rupiah($item->total_tagihan) }}</p>
+                                <p class="text-[12px] font-bold {{ $item->status == 'lunas' ? 'text-[#047857]' : 'text-[#B45309]' }} mt-0.5">{{ strtoupper(str_replace('_', ' ', $item->status)) }}</p>
                             </div>
                         </div>
                         @endforeach

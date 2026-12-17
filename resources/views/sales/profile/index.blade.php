@@ -23,14 +23,14 @@
                     </div>
                     <div>
                         <h2 class="text-[18px] font-bold text-gray-900 leading-tight">{{ $user->full_name }}</h2>
-                        <p class="text-[13px] text-gray-400 font-medium capitalize mt-0.5">{{ $user->role }}</p>
+                        <p class="text-[13px] text-gray-500 font-medium capitalize mt-0.5">{{ $user->role }}</p>
                         <div class="flex items-center space-x-1 mt-1 text-gray-600">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.72l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.72.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                             <span class="text-[12px] font-medium">{{ $user->phone_number ?? 'Belum ada nomor' }}</span>
                         </div>
                     </div>
                 </div>
-                <a href="{{ route('sales.profile.edit') }}" class="absolute top-4 right-4 bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-[11px] font-bold text-[#0F47A1] shadow-xs hover:bg-gray-50 transition">
+                <a href="{{ route('sales.profile.edit') }}" class="absolute top-4 right-4 bg-white border border-gray-200 rounded-lg px-2.5 py-1 text-[12px] font-bold text-[#0F47A1] shadow-xs hover:bg-gray-50 transition">
                     Ubah Profil
                 </a>
             </div>
@@ -40,29 +40,29 @@
                     <div class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-3">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-10V4m-5 10v.01M15 7h1m-1 4h1m-5 10v.01M11 17v.01M13 17v.01"></path></svg>
                     </div>
-                    <p class="text-[11px] font-bold text-gray-400 uppercase">Toko Pegangan</p>
+                    <p class="text-[12px] font-bold text-gray-500 uppercase">Toko Pegangan</p>
                     <p class="text-[16px] font-bold text-gray-900 mt-0.5">{{ $stats['total_toko'] }} Toko</p>
                 </div>
                 <div class="border border-gray-50 rounded-2xl p-4 bg-white shadow-sm">
                     <div class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-3">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     </div>
-                    <p class="text-[11px] font-bold text-gray-400 uppercase">Laporan Terkirim</p>
+                    <p class="text-[12px] font-bold text-gray-500 uppercase">Laporan Terkirim</p>
                     <p class="text-[16px] font-bold text-gray-900 mt-0.5">{{ $stats['total_nota'] }} Nota</p>
                 </div>
                 <div class="border border-gray-50 rounded-2xl p-4 bg-white shadow-sm">
                     <div class="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center mb-3">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     </div>
-                    <p class="text-[11px] font-bold text-gray-400 uppercase">Total Tagihan</p>
+                    <p class="text-[12px] font-bold text-gray-500 uppercase">Total Tagihan</p>
                     <p class="text-[16px] font-bold text-emerald-600 mt-0.5">{{ Format::rupiah($stats['total_tagihan']) }}</p>
                 </div>
                 <div class="border border-gray-50 rounded-2xl p-4 bg-white shadow-sm">
-                    <div class="w-8 h-8 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center mb-3">
+                    <div class="w-8 h-8 bg-orange-50 text-orange-700 rounded-lg flex items-center justify-center mb-3">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
-                    <p class="text-[11px] font-bold text-gray-400 uppercase">Belum Lunas</p>
-                    <p class="text-[16px] font-bold text-orange-500 mt-0.5">{{ $stats['belum_lunas'] }} Nota</p>
+                    <p class="text-[12px] font-bold text-gray-500 uppercase">Belum Lunas</p>
+                    <p class="text-[16px] font-bold text-orange-700 mt-0.5">{{ $stats['belum_lunas'] }} Nota</p>
                 </div>
             </div>
 
@@ -79,7 +79,7 @@
                             </div>
                             <span class="text-[14px] font-bold text-gray-800">Toko Pegangan</span>
                         </div>
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                     </a>
                     <a href="{{ route('profile.password.edit') }}" class="flex justify-between items-center p-4 hover:bg-slate-50 transition">
                         <div class="flex items-center space-x-4">
@@ -88,7 +88,7 @@
                             </div>
                             <span class="text-[14px] font-bold text-gray-800">Ubah Kata Sandi</span>
                         </div>
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                     </a>
                 </div>
 
@@ -101,10 +101,10 @@
 
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">@csrf</form>
                 <button onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="w-full border border-gray-100 rounded-2xl p-4 shadow-sm bg-white hover:bg-red-50/40 transition text-left flex items-center space-x-4">
-                    <div class="w-9 h-9 bg-red-50 text-red-500 rounded-xl flex items-center justify-center">
+                    <div class="w-9 h-9 bg-red-50 text-red-600 rounded-xl flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                     </div>
-                    <span class="text-[14px] font-bold text-red-500">Keluar</span>
+                    <span class="text-[14px] font-bold text-red-600">Keluar</span>
                 </button>
             </div>
 

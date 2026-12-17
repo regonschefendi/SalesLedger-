@@ -88,7 +88,7 @@
                 '<div class="w-full max-w-sm bg-white rounded-2xl p-6 shadow-xl">',
                 '<div class="flex items-start justify-between mb-4">',
                 '<h2 class="text-[16px] font-bold text-gray-900">Pasang Sales Ledger</h2>',
-                '<button type="button" data-pwa-close class="text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>',
+                '<button type="button" data-pwa-close class="text-gray-500 hover:text-gray-700 text-xl leading-none">&times;</button>',
                 '</div>',
                 '<ol class="space-y-2 text-[13px] text-gray-600 list-decimal pl-5">',
                 guideSteps().map(function (step) { return '<li>' + step + '</li>'; }).join(''),

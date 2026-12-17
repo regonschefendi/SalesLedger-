@@ -25,7 +25,7 @@
                 <div class="bg-[#0F47A1] px-6 py-6 text-white">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-[11px] font-bold tracking-[0.2em] text-blue-100 uppercase">Sales Ledger</p>
+                            <p class="text-[12px] font-bold tracking-[0.2em] text-blue-100 uppercase">Sales Ledger</p>
                             <h2 class="text-[28px] font-extrabold tracking-tight mt-1">FAKTUR</h2>
                         </div>
                         <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center">
@@ -34,10 +34,10 @@
                     </div>
                     <div class="mt-5 flex items-center justify-between">
                         <div>
-                            <p class="text-[10px] text-blue-100 font-medium">Nomor Faktur</p>
+                            <p class="text-[12px] text-blue-100 font-medium">Nomor Faktur</p>
                             <p class="text-[15px] font-bold mt-0.5">{{ $nomorInvoice }}</p>
                         </div>
-                        <span class="text-[10px] font-bold px-3 py-1.5 rounded-full {{ $isLunas ? 'bg-emerald-400/20 text-emerald-50' : 'bg-orange-400/20 text-orange-50' }}">
+                        <span class="text-[12px] font-bold px-3 py-1.5 rounded-full {{ $isLunas ? 'bg-emerald-400/20 text-emerald-50' : 'bg-orange-400/20 text-orange-50' }}">
                             {{ $isLunas ? 'LUNAS' : 'BELUM LUNAS' }}
                         </span>
                     </div>
@@ -46,17 +46,17 @@
                 <div class="p-5 space-y-5">
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Tanggal Nota</p>
+                            <p class="text-[12px] font-bold text-gray-500 uppercase tracking-wide">Tanggal Nota</p>
                             <p class="text-[13px] font-bold text-gray-900 mt-1">{{ $tanggalNota }}</p>
                         </div>
                         <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Metode Bayar</p>
+                            <p class="text-[12px] font-bold text-gray-500 uppercase tracking-wide">Metode Bayar</p>
                             <p class="text-[13px] font-bold text-gray-900 mt-1">{{ $faktur->metode_bayar ?: '-' }}</p>
                         </div>
                     </div>
 
                     <div class="border-t border-gray-100 pt-4">
-                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-2">Ditagihkan Kepada</p>
+                        <p class="text-[12px] font-bold text-gray-500 uppercase tracking-wide mb-2">Ditagihkan Kepada</p>
                         <p class="text-[15px] font-extrabold text-gray-900">{{ $faktur->toko->nama_toko ?? '-' }}</p>
                         @if($faktur->toko)
                             <p class="text-[12px] text-gray-500 leading-relaxed mt-1">{{ $faktur->toko->alamat ?: '-' }}</p>
@@ -68,14 +68,14 @@
                     </div>
 
                     <div class="border-t border-gray-100 pt-4">
-                        <div class="flex items-center justify-between text-[10px] font-bold text-gray-400 uppercase tracking-wide pb-2 border-b border-gray-100">
+                        <div class="flex items-center justify-between text-[12px] font-bold text-gray-500 uppercase tracking-wide pb-2 border-b border-gray-100">
                             <span>Deskripsi</span>
                             <span>Total</span>
                         </div>
                         <div class="flex items-start justify-between py-3 border-b border-gray-50">
                             <div>
                                 <p class="text-[13px] font-bold text-gray-900">Tagihan Faktur</p>
-                                <p class="text-[11px] text-gray-500 mt-0.5">No. {{ $nomorInvoice }}</p>
+                                <p class="text-[12px] text-gray-500 mt-0.5">No. {{ $nomorInvoice }}</p>
                             </div>
                             <p class="text-[13px] font-bold text-gray-900">{{ Format::rupiah($faktur->total_tagihan) }}</p>
                         </div>
@@ -91,7 +91,7 @@
                             </div>
                             <div class="flex justify-between items-center pt-2 border-t border-gray-100">
                                 <span class="text-[12px] font-bold text-gray-900">Sisa Tagihan</span>
-                                <span class="text-[17px] font-extrabold {{ $sisaTagihan > 0 ? 'text-orange-500' : 'text-emerald-600' }}">
+                                <span class="text-[17px] font-extrabold {{ $sisaTagihan > 0 ? 'text-orange-700' : 'text-emerald-600' }}">
                                     {{ Format::rupiah($sisaTagihan) }}
                                 </span>
                             </div>
@@ -100,18 +100,18 @@
 
                     <div class="border-t border-gray-100 pt-4 grid grid-cols-2 gap-4">
                         <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Sales</p>
+                            <p class="text-[12px] font-bold text-gray-500 uppercase tracking-wide">Sales</p>
                             <p class="text-[12px] font-bold text-gray-900 mt-1">{{ $faktur->user->full_name ?? '-' }}</p>
                         </div>
                         <div>
-                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Tanggal Setor</p>
+                            <p class="text-[12px] font-bold text-gray-500 uppercase tracking-wide">Tanggal Setor</p>
                             <p class="text-[12px] font-bold text-gray-900 mt-1">{{ $tanggalSetor }}</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="px-5 pb-5">
-                    <p class="text-[10px] text-gray-400 leading-relaxed">
+                    <p class="text-[12px] text-gray-500 leading-relaxed">
                         Faktur ini dibuat otomatis oleh Sales Ledger pada {{ now()->translatedFormat('d F Y, H:i') }}.
                     </p>
                 </div>

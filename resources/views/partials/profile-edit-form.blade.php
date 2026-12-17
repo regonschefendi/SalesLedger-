@@ -32,7 +32,7 @@
             </div>
 
             @if ($errors->any())
-                <div class="p-3.5 bg-red-50 border border-red-200 rounded-2xl text-red-500 text-xs font-medium space-y-1">
+                <div class="p-3.5 bg-red-50 border border-red-200 rounded-2xl text-red-600 text-xs font-medium space-y-1">
                     @foreach ($errors->all() as $error) <p>• {{ $error }}</p> @endforeach
                 </div>
             @endif

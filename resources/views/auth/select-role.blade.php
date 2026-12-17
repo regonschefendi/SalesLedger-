@@ -37,8 +37,8 @@
                 <div>
                     <label id="input-label" class="block text-xs font-semibold text-gray-700 mb-1.5 pl-1">Buat Kode Khusus Admin</label>
                     <input type="text" id="code-input" name="admin_code" placeholder="Contoh: ADM-COMPANY" required 
-                           class="w-full bg-[#F3F4F6] border-0 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-400">
-                    <p id="input-desc" class="text-[11px] text-gray-400 mt-1.5 pl-1 leading-relaxed">
+                           class="w-full bg-[#F3F4F6] border-0 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-[#0F47A1] focus:outline-none transition placeholder-gray-500">
+                    <p id="input-desc" class="text-[12px] text-gray-500 mt-1.5 pl-1 leading-relaxed">
                         Kode unik ini nantinya wajib dibagikan ke tim sales Anda agar mereka dapat terhubung langsung.
                     </p>
                 </div>
@@ -53,7 +53,7 @@
             </form>
         </div>
 
-        <div class="text-center text-xs text-gray-400">
+        <div class="text-center text-xs text-gray-500">
             Sistem Relasi Sales Ledger
         </div>
     </div>

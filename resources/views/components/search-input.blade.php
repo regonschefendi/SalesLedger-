@@ -11,8 +11,8 @@
     $currentValue = is_scalar($currentValue) ? (string) $currentValue : '';
 @endphp
 
-<div class="relative">
-    <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+<div class="relative" role="search">
+    <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
 
     <input
         type="text"
@@ -22,11 +22,12 @@
         aria-label="{{ $placeholder }}"
         enterkeyhint="search"
         autocomplete="off"
+        autocapitalize="off"
         data-search-input
         oninput="toggleSearchClear(this)"
         @if($submitOnChange) onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()" @endif
         style="--tw-ring-color: {{ $accent }}"
-        {{ $attributes->merge(['class' => 'w-full bg-white border border-gray-200 rounded-full pl-12 pr-11 py-3.5 text-[13px] focus:ring-2 focus:outline-none transition']) }}
+        {{ $attributes->merge(['class' => 'w-full bg-white border border-gray-200 rounded-full pl-12 pr-12 py-3.5 text-[14px] focus:ring-2 focus:outline-none transition']) }}
     >
 
     <button
@@ -36,7 +37,7 @@
         onmousedown="event.preventDefault()"
         aria-label="Hapus pencarian"
         style="display: {{ filled($currentValue) ? 'flex' : 'none' }}"
-        class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 items-center justify-center text-gray-400 hover:text-gray-600 transition"
+        class="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-full text-gray-500 hover:text-gray-700 transition"
     >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
     </button>

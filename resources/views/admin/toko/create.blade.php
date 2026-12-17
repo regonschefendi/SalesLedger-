@@ -42,7 +42,7 @@
                 
                 <div class="border border-gray-100 rounded-2xl p-5 bg-white shadow-sm space-y-4">
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
-                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16h16M4 20h16M4 8h16M4 12h16"></path></svg><span class="text-[13px] font-medium">Nama Toko</span></div>
+                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#047857]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16h16M4 20h16M4 8h16M4 12h16"></path></svg><span class="text-[13px] font-medium">Nama Toko</span></div>
                         <span id="v-nama" class="text-[13px] font-bold text-gray-900">-</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
@@ -54,7 +54,7 @@
                         <span id="v-alamat" class="text-[13px] font-semibold text-gray-900 truncate max-w-[150px]">-</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
-                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#F59E0B]" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span class="text-[13px] font-medium">Provinsi</span></div>
+                        <div class="flex items-center space-x-3 text-gray-600"><svg class="w-5 h-5 text-[#B45309]" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle></svg><span class="text-[13px] font-medium">Provinsi</span></div>
                         <span id="v-provinsi" class="text-[13px] font-semibold text-gray-900">-</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">

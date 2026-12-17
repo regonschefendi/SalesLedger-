@@ -39,11 +39,6 @@ return [
         'key' => env('GEMINI_API_KEY'),
     ],
 
-    'supabase' => [
-        'url' => env('SUPABASE_PROJECT_URL'),
-        'bucket' => env('SUPABASE_STORAGE_BUCKET'),
-    ],
-
     'brevo' => [
         'key' => env('BREVO_API_KEY'),
         'timeout' => env('BREVO_TIMEOUT', 15),

@@ -21,8 +21,12 @@ class SalesController extends Controller
             ->where('parent_admin_id', Auth::id());
 
         // Fitur Pencarian
-        if ($request->filled('q')) {
-            $query->where('full_name', 'ILIKE', '%'.$request->q.'%');
+        if ($request->filled('q') && is_string($request->q)) {
+            $search = trim($request->q);
+
+            if ($search !== '') {
+                $query->whereLike('full_name', '%'.$search.'%');
+            }
         }
 
         $salesUsers = $query->get()->each(function ($sales) {

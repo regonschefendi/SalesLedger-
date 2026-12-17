@@ -53,7 +53,7 @@
 
                         $iconClass = match ($type) {
                             'faktur' => 'bg-emerald-50 text-emerald-600',
-                            'pembayaran' => 'bg-orange-50 text-orange-500',
+                            'pembayaran' => 'bg-orange-50 text-orange-700',
                             'toko' => 'bg-blue-50 text-[#0F47A1]',
                             default => 'bg-gray-100 text-gray-500',
                         };
@@ -82,7 +82,7 @@
                                     @endif
                                 </div>
                                 <p class="text-[12px] text-gray-600 leading-relaxed mt-1">{{ $data['message'] ?? '' }}</p>
-                                <p class="text-[10px] font-medium text-gray-400 mt-2">{{ $notification->created_at->diffForHumans() }}</p>
+                                <p class="text-[12px] font-medium text-gray-500 mt-2">{{ $notification->created_at->diffForHumans() }}</p>
                             </div>
                         </button>
                     </form>

@@ -6,9 +6,8 @@ use App\Models\Faktur;
 use App\Models\Toko;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class CreateFakturInvoiceTest extends TestCase
@@ -45,16 +44,12 @@ class CreateFakturInvoiceTest extends TestCase
             'total_tagihan' => 100000,
             'total_dibayar' => 25000,
             'metode_bayar' => 'Cash',
-            'foto_file' => UploadedFile::fake()->image('nota.jpg', 120, 160),
         ];
     }
 
     public function test_saving_an_invoice_returns_links_to_view_and_download_it(): void
     {
-        Storage::fake('supabase');
         Notification::fake();
-        config()->set('services.supabase.url', 'https://example.supabase.co');
-        config()->set('services.supabase.bucket', 'fakturs');
 
         [, $sales, $toko] = $this->makeSalesWithAdmin();
 
@@ -66,11 +61,17 @@ class CreateFakturInvoiceTest extends TestCase
 
         $response->assertOk()
             ->assertJson(['success' => true])
+            ->assertJsonMissingPath('foto_url')
             ->assertJsonStructure(['faktur_id', 'invoice_url', 'invoice_download_url']);
 
         $faktur = Faktur::firstOrFail();
 
         $this->assertSame($faktur->id, $response->json('faktur_id'));
+
+        $this->actingAs($sales)
+            ->get(route('sales.riwayat.show', $faktur->id))
+            ->assertOk()
+            ->assertDontSee('Lihat Foto Faktur');
 
         $this->actingAs($sales)
             ->get($response->json('invoice_url'))
@@ -98,7 +99,6 @@ class CreateFakturInvoiceTest extends TestCase
 
     public function test_it_rejects_an_impossible_invoice_date(): void
     {
-        Storage::fake('supabase');
         Notification::fake();
 
         [, $sales, $toko] = $this->makeSalesWithAdmin();
@@ -116,10 +116,7 @@ class CreateFakturInvoiceTest extends TestCase
 
     public function test_another_sales_cannot_view_the_generated_invoice(): void
     {
-        Storage::fake('supabase');
         Notification::fake();
-        config()->set('services.supabase.url', 'https://example.supabase.co');
-        config()->set('services.supabase.bucket', 'fakturs');
 
         [, $sales, $toko] = $this->makeSalesWithAdmin();
 
@@ -138,5 +135,66 @@ class CreateFakturInvoiceTest extends TestCase
         $this->actingAs($otherSales)
             ->get($response->json('invoice_url'))
             ->assertNotFound();
+    }
+
+    public function test_faktur_table_no_longer_has_photo_columns(): void
+    {
+        $this->assertFalse(Schema::hasColumn('fakturs', 'foto_url'));
+        $this->assertFalse(Schema::hasColumn('fakturs', 'foto_path'));
+    }
+
+    public function test_a_paid_invoice_cannot_be_updated_with_another_payment(): void
+    {
+        Notification::fake();
+
+        [, $sales, $toko] = $this->makeSalesWithAdmin();
+
+        $faktur = Faktur::create([
+            'toko_id' => $toko->id,
+            'nomor_faktur' => 'INV-PAID',
+            'tanggal_nota' => '2026-11-15',
+            'total_tagihan' => 100000,
+            'total_dibayar' => 100000,
+            'metode_bayar' => 'Cash',
+            'status' => 'lunas',
+            'sales_id' => $sales->id,
+        ]);
+
+        $this->actingAs($sales)
+            ->post(route('sales.riwayat.update', $faktur->id), [
+                'tanggal_pembayaran' => now()->toDateString(),
+                'nominal_pembayaran' => 50000,
+                'metode_pembayaran' => 'Cash',
+            ])
+            ->assertRedirect(route('sales.riwayat.show', $faktur->id))
+            ->assertSessionHas('error');
+
+        $this->assertSame(100000.0, (float) $faktur->fresh()->total_dibayar);
+    }
+
+    public function test_payment_update_rejects_unknown_payment_methods(): void
+    {
+        [, $sales, $toko] = $this->makeSalesWithAdmin();
+
+        $faktur = Faktur::create([
+            'toko_id' => $toko->id,
+            'nomor_faktur' => 'INV-OPEN',
+            'tanggal_nota' => '2026-11-15',
+            'total_tagihan' => 100000,
+            'total_dibayar' => 0,
+            'metode_bayar' => 'Cash',
+            'status' => 'belum_lunas',
+            'sales_id' => $sales->id,
+        ]);
+
+        $this->actingAs($sales)
+            ->post(route('sales.riwayat.update', $faktur->id), [
+                'tanggal_pembayaran' => now()->toDateString(),
+                'nominal_pembayaran' => 50000,
+                'metode_pembayaran' => 'Crypto',
+            ])
+            ->assertSessionHasErrors('metode_pembayaran');
+
+        $this->assertSame(0.0, (float) $faktur->fresh()->total_dibayar);
     }
 }

@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Aplikasi pembukuan &amp; scanning faktur berbasis AI untuk tim sales.</strong><br>
-  Dibangun dengan Laravel 13, Tailwind CSS 4, Gemini Vision, Supabase Storage, dan Brevo.
+  Dibangun dengan Laravel 13, Tailwind CSS 4, Gemini Vision, dan Brevo.
 </p>
 
 ---
@@ -75,7 +75,7 @@ Aplikasi menerapkan model **multi-tenant sederhana**: setiap admin memiliki kode
   - Foto nota (JPEG/PNG, maks. 5 MB) dikirim ke Gemini 2.5 Flash untuk diekstrak.
   - Hasil ekstraksi (nama toko, nomor faktur, total tagihan) ditampilkan untuk direview/diedit.
   - Sales memilih toko, mengisi metode bayar (Cash/Transfer) dan nominal pembayaran awal.
-  - Foto nota disimpan ke **Supabase Storage**, lalu URL-nya disimpan di database.
+  - Foto nota hanya diproses untuk OCR dan **tidak disimpan** di server maupun database.
 - **Riwayat Faktur**:
   - Pencarian dan filter status.
   - Dikelompokkan per tanggal (Hari ini, Kemarin, tanggal lengkap).
@@ -111,7 +111,6 @@ Notifikasi in-app berbasis channel `database`:
 | Frontend | Blade, Tailwind CSS 4, Vite 8, JavaScript vanilla |
 | PWA | `vite-plugin-pwa` + Workbox |
 | OCR / AI | Google Gemini 2.5 Flash (`generativelanguage.googleapis.com`) |
-| Object Storage | Supabase Storage (S3-compatible, via Flysystem AWS S3) |
 | Email | Brevo API (utama) atau SMTP (fallback) |
 | PDF | Dompdf 3 |
 | Testing | PHPUnit 12 |
@@ -170,8 +169,8 @@ Admin (admin_code unik)
 3. Gemini mengembalikan JSON: `Nama Toko`, `Nomor Faktur`, `Total Tagihan`.
 4. Sales mereview, memilih toko (`/sales/toko/search`), mengisi metode bayar & nominal.
 5. `POST /sales/faktur/simpan`:
-   - Upload foto ke disk `supabase`.
    - Simpan `Faktur` + status (`lunas` bila `total_dibayar >= total_tagihan`).
+   - Foto nota tidak disimpan.
    - Kirim notifikasi ke admin.
 
 ### 3. Catat Pembayaran
@@ -234,7 +233,6 @@ Admin (admin_code unik)
 | `total_tagihan` | decimal(15,2) nullable | |
 | `total_dibayar` | decimal(15,2) default 0 | Akumulasi pembayaran |
 | `status` | enum(`lunas`,`belum_lunas`) | |
-| `foto_url` | string nullable | URL Supabase Storage |
 | `sales_id` | FK `users.id` nullable | Sales penginput |
 | `timestamps` | | |
 
@@ -350,7 +348,7 @@ resources/views/
 - Composer 2
 - Node.js 20+ dan npm
 - PostgreSQL (disarankan; query aplikasi memakai `ILIKE`)
-- Akun layanan opsional: Google AI Studio (Gemini), Supabase, Brevo
+- Akun layanan opsional: Google AI Studio (Gemini), Brevo
 
 ### Langkah Cepat
 
@@ -373,13 +371,6 @@ composer run setup
 
 Script `setup` menjalankan: `composer install`, menyalin `.env`, generate key, migrate, `npm install`, dan `npm run build`.
 
-### Storage Supabase
-
-1. Buat bucket di Supabase Storage (misalnya `faktur`).
-2. Ambil kredensial S3-compatible (Access Key, Secret, Region, Endpoint).
-3. Isi variabel `SUPABASE_*` di `.env`.
-4. Pastikan disk `supabase` pada `config/filesystems.php` sudah benar (sudah disediakan).
-
 ---
 
 ## Konfigurasi Environment
@@ -399,19 +390,13 @@ Salin `.env.example` menjadi `.env`, lalu sesuaikan variabel berikut:
 | `SESSION_DRIVER` | `cookie` | |
 | `CACHE_STORE` | `file` | Dipakai menyimpan OTP |
 | `QUEUE_CONNECTION` | `database` | |
-| `FILESYSTEM_DISK` | `local` | Foto faktur memakai disk `supabase` |
+| `FILESYSTEM_DISK` | `local` |
 
-### AI & Storage
+### AI
 
 | Variabel | Keterangan |
 | --- | --- |
 | `GEMINI_API_KEY` | API key Google Gemini (OCR nota) |
-| `SUPABASE_STORAGE_KEY` | Access key S3 Supabase |
-| `SUPABASE_STORAGE_SECRET` | Secret key S3 Supabase |
-| `SUPABASE_STORAGE_REGION` | Region project |
-| `SUPABASE_STORAGE_BUCKET` | Nama bucket |
-| `SUPABASE_STORAGE_ENDPOINT` | Endpoint S3 Supabase |
-| `SUPABASE_PROJECT_URL` | URL publik untuk membentuk URL foto |
 
 ### Email / Brevo
 
@@ -478,21 +463,9 @@ Saat `APP_ENV=production`, `AppServiceProvider` memaksa skema URL HTTPS.
 
 ---
 
-## Pemeliharaan Foto Faktur
+## Foto Faktur
 
-Foto faktur disimpan di bucket Supabase (`fakturs`), sedangkan database hanya menyimpan `foto_url` dan `foto_path`. Penghapusan faktur **melalui aplikasi/Eloquent** otomatis menghapus filenya dari storage. Namun, jika baris `fakturs` dihapus langsung lewat Supabase Table Editor atau SQL Editor, event model Laravel tidak berjalan sehingga file bisa tertinggal.
-
-Gunakan command berikut untuk membersihkan file yatim (tidak lagi direferensikan oleh tabel `fakturs`):
-
-```bash
-# Lihat daftar file yang akan dihapus (tanpa menghapus)
-php artisan faktur:purge-orphans --dry-run --older-than=0
-
-# Hapus semua file yang tidak punya data faktur
-php artisan faktur:purge-orphans --older-than=0
-```
-
-Opsi `--older-than` (default `60` menit) mencegah file yang baru diunggah ikut terhapus. Command ini juga terjadwal otomatis setiap hari melalui scheduler (`routes/console.php`). Pastikan cron `php artisan schedule:run` berjalan di server.
+Foto nota hanya dipakai untuk proses OCR di memori dan **tidak disimpan** ke server, database, maupun storage. Kolom `foto_url` dan `foto_path` sudah dihapus melalui migrasi.
 
 ## Testing
 
@@ -510,10 +483,10 @@ Contoh test yang tersedia: `tests/Feature/BrevoMailServiceTest.php` menguji peng
 
 - **Isolasi data** dilakukan berlapis: middleware role, scope query (`forAdmin`, `forSales`, `ownedByAdmin`), dan policy.
 - **OTP** disimpan di cache (bukan di database) dan dihapus setelah dipakai/kadaluarsa.
-- **Upload file** divalidasi sebagai gambar `jpeg/png/jpg` maksimal 5 MB dan dicek `isValid()` sebelum diunggah.
+- **Upload file OCR** divalidasi sebagai gambar maksimal 10 MB sebelum dikirim ke Gemini.
 - **Anti-overpay**: `total_dibayar` selalu dibatasi maksimal `total_tagihan`.
 - **Faktur sudah lunas** tidak dapat diedit pembayarannya.
 - **Soft delete toko** menjaga integritas riwayat faktur.
-- Jangan commit file `.env`; semua kredensial (DB, Gemini, Supabase, Brevo) harus disimpan aman.
+- Jangan commit file `.env`; semua kredensial (DB, Gemini, Brevo) harus disimpan aman.
 - Karena query memakai `ILIKE` dan window function, **PostgreSQL** adalah database yang didukung; SQLite pada `.env.example` hanya cocok untuk eksperimen terbatas.
 - Untuk produksi, jalankan queue worker dan scheduler sesuai kebutuhan (`QUEUE_CONNECTION=database`).

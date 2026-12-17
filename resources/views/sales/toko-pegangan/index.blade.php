@@ -33,7 +33,7 @@
                         <h3 class="text-[14px] font-bold text-gray-900">{{ $toko->nama_toko }}</h3>
                     </div>
                 @empty
-                    <div class="text-center py-10 text-gray-400 text-[13px]">Belum ada toko yang dipilih.</div>
+                    <div class="text-center py-10 text-gray-500 text-[13px]">Belum ada toko yang dipilih.</div>
                 @endforelse
             </div>
 
@@ -50,7 +50,7 @@
                             </div>
                             <div class="flex flex-col">
                                 <h3 class="text-[14px] font-bold text-gray-900 select-none">{{ $toko->nama_toko }}</h3>
-                                <p class="text-[10px] text-gray-500 truncate w-40 mt-0.5">{{ $toko->alamat ?? '-' }}</p>
+                                <p class="text-[12px] text-gray-500 truncate w-40 mt-0.5">{{ $toko->alamat ?? '-' }}</p>
                             </div>
                         </div>
 
@@ -68,11 +68,11 @@
                 
                 <div class="border border-gray-100 rounded-xl p-5 bg-white shadow-sm space-y-4">
                     <div class="flex items-center space-x-3 mb-4 border-b border-gray-50 pb-4">
-                        <div class="w-10 h-10 bg-[#ECFDF5] text-[#10B981] rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div class="w-10 h-10 bg-[#ECFDF5] text-[#047857] rounded-lg flex items-center justify-center flex-shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                         </div>
                         <div>
-                            <p class="text-[11px] font-medium text-gray-500">Nama Toko</p>
+                            <p class="text-[12px] font-medium text-gray-500">Nama Toko</p>
                             <h3 id="dt-nama" class="text-[14px] font-bold text-gray-900">-</h3>
                         </div>
                     </div>
@@ -86,7 +86,7 @@
                         <span id="dt-alamat" class="text-[13px] font-bold text-gray-900 text-right w-2/3 truncate">-</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">
-                        <div class="flex items-center space-x-3 text-[#F59E0B]"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle></svg></div>
+                        <div class="flex items-center space-x-3 text-[#B45309]"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle></svg></div>
                         <span id="dt-provinsi" class="text-[13px] font-bold text-gray-900 text-right">-</span>
                     </div>
                     <div class="flex justify-between items-center border-b border-gray-50 pb-3">

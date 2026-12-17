@@ -7,15 +7,15 @@
         </div>
         <div>
             <span class="text-[14px] font-bold text-gray-800">Tema Tampilan</span>
-            <p class="text-[11px] text-gray-400 mt-0.5">Pilih mode terang atau gelap.</p>
+            <p class="text-[12px] text-gray-500 mt-0.5">Pilih mode terang atau gelap.</p>
         </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-2 bg-gray-100 rounded-xl p-1">
-        <button type="button" data-theme-option="light" class="rounded-lg py-2 text-[12px] font-bold text-gray-500 transition">
+    <div class="grid grid-cols-2 gap-2 bg-gray-100 rounded-xl p-1" role="group" aria-label="Pilihan tema tampilan">
+        <button type="button" data-theme-option="light" aria-pressed="false" class="rounded-lg py-2.5 text-[13px] font-bold text-gray-500 transition">
             Terang
         </button>
-        <button type="button" data-theme-option="dark" class="rounded-lg py-2 text-[12px] font-bold text-gray-500 transition">
+        <button type="button" data-theme-option="dark" aria-pressed="false" class="rounded-lg py-2.5 text-[13px] font-bold text-gray-500 transition">
             Gelap
         </button>
     </div>
@@ -34,6 +34,7 @@
                 button.classList.toggle('shadow-sm', active);
                 button.classList.toggle('text-gray-900', active);
                 button.classList.toggle('text-gray-500', !active);
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
         }
 

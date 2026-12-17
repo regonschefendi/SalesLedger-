@@ -4,6 +4,6 @@
     </div>
     <span class="flex-grow min-w-0">
         <span data-push-label class="block text-[14px] font-bold text-gray-900">Aktifkan Notifikasi</span>
-        <span data-push-status class="block text-[11px] text-gray-500 mt-0.5 leading-relaxed">Tampilkan notifikasi di luar aplikasi, termasuk saat HP terkunci.</span>
+        <span data-push-status class="block text-[12px] text-gray-500 mt-0.5 leading-relaxed">Tampilkan notifikasi di luar aplikasi, termasuk saat HP terkunci.</span>
     </span>
 </button>

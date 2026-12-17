@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Toko;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class TokoPeganganTest extends TestCase
@@ -125,10 +124,6 @@ class TokoPeganganTest extends TestCase
 
     public function test_store_search_is_limited_to_the_sales_admin(): void
     {
-        if (DB::connection()->getDriverName() !== 'pgsql') {
-            $this->markTestSkipped('Pencarian toko memakai ILIKE yang khusus PostgreSQL.');
-        }
-
         $admin = $this->makeAdmin();
         $otherAdmin = $this->makeAdmin('ADMIN2');
         $sales = $this->makeSales($admin);

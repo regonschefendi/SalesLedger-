@@ -1,30 +1,30 @@
 <div data-nav-prerender class="fixed bottom-0 max-w-md mx-auto inset-x-0 w-full bg-white border-t border-gray-100 h-[72px] flex justify-between items-center px-10 z-40 rounded-t-[20px] shadow-[0_-4px_15px_rgba(0,0,0,0.03)]">
     
-    <a href="{{ route('sales.home') }}" class="flex flex-col items-center w-16 transition {{ request()->routeIs('sales.home') ? 'text-[#0F47A1]' : 'text-gray-400 hover:text-gray-700' }}">
-        <svg class="w-6 h-6 mb-1" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
-        <span class="text-[10px] font-bold">Beranda</span>
+    <a href="{{ route('sales.home') }}" @if(request()->routeIs('sales.home')) aria-current="page" @endif class="flex flex-col items-center justify-center min-h-11 w-16 transition {{ request()->routeIs('sales.home') ? 'text-[#0F47A1]' : 'text-gray-500 hover:text-gray-700' }}">
+        <svg class="w-6 h-6 mb-1" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+        <span class="text-[12px] font-bold">Beranda</span>
     </a>
 
     <div class="relative flex flex-col items-center w-24">
-        <button onclick="toggleUploadModal()" class="absolute -top-[45px] bg-[#0F47A1] text-white rounded-full p-[14px] border-[6px] border-white hover:bg-blue-800 transition transform hover:scale-105 shadow-md z-50">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+        <button type="button" onclick="toggleUploadModal()" aria-label="Unggah nota baru" aria-haspopup="dialog" aria-controls="upload-modal" class="absolute -top-[45px] bg-[#0F47A1] text-white rounded-full p-[14px] border-[6px] border-white hover:bg-blue-800 transition transform hover:scale-105 shadow-md z-50">
+            <svg class="w-7 h-7" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><circle cx="12" cy="13" r="3"></circle></svg>
         </button>
-        <span class="text-[10px] font-bold text-[#0F47A1] absolute top-[20px] whitespace-nowrap">Unggah Nota Baru</span>
+        <span class="text-[12px] font-bold text-[#0F47A1] absolute top-[20px] whitespace-nowrap" aria-hidden="true">Unggah Nota Baru</span>
     </div>
 
-    <a href="{{ route('sales.riwayat.index') }}" class="flex flex-col items-center w-16 transition {{ request()->routeIs('sales.riwayat.*') ? 'text-[#0F47A1]' : 'text-gray-400 hover:text-gray-700' }}">
-        <svg class="w-6 h-6 mb-1" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
-        <span class="text-[10px] font-bold">Riwayat</span>
+    <a href="{{ route('sales.riwayat.index') }}" @if(request()->routeIs('sales.riwayat.*')) aria-current="page" @endif class="flex flex-col items-center justify-center min-h-11 w-16 transition {{ request()->routeIs('sales.riwayat.*') ? 'text-[#0F47A1]' : 'text-gray-500 hover:text-gray-700' }}">
+        <svg class="w-6 h-6 mb-1" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
+        <span class="text-[12px] font-bold">Riwayat</span>
     </a>
 
 </div>
 
-<div id="upload-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
+<div id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
     <div class="bg-white w-full max-w-md rounded-t-[30px] sm:rounded-[30px] p-6 pb-10 transform transition-transform animate-slideUp">
         <div class="flex justify-between items-center mb-6">
-            <h3 class="text-lg font-bold text-gray-900">Pilih Metode Input</h3>
-            <button onclick="toggleUploadModal()" class="text-gray-400 hover:text-gray-600 p-2">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            <h3 id="upload-modal-title" class="text-lg font-bold text-gray-900">Pilih Metode Input</h3>
+            <button type="button" onclick="toggleUploadModal()" aria-label="Tutup pilihan input" class="text-gray-500 hover:text-gray-700 p-2.5">
+                <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>
         <div class="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-xl mb-2">
@@ -42,7 +42,7 @@
                 <span class="text-[13px] font-bold text-[#0F47A1]">Buka Kamera</span>
             </label>
             <label for="input-gallery-native" class="cursor-pointer bg-white border border-gray-200 rounded-2xl p-6 flex flex-col items-center justify-center text-center transition hover:bg-gray-50 active:scale-95 shadow-sm">
-                <div class="w-12 h-12 bg-[#ECFDF5] rounded-full flex items-center justify-center text-[#10B981] mb-3">
+                <div class="w-12 h-12 bg-[#ECFDF5] rounded-full flex items-center justify-center text-[#047857] mb-3">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                 </div>
                 <span class="text-[13px] font-bold text-gray-700">Pilih Galeri</span>
@@ -53,33 +53,33 @@
 
 <input type="file" id="input-gallery-native" accept="image/*" class="hidden" onchange="handleUpload(this)">
 
-<div id="camera-modal" class="fixed inset-0 z-[80] hidden flex-col bg-black">
+<div id="camera-modal" role="dialog" aria-modal="true" aria-label="Kamera pengambil foto nota" class="fixed inset-0 z-[80] hidden flex-col bg-black">
     <div class="relative flex-grow flex items-center justify-center overflow-hidden">
         <video id="camera-preview" autoplay playsinline muted class="w-full h-full object-contain"></video>
-        <div id="camera-status" class="absolute inset-0 hidden items-center justify-center bg-black/70 px-8 text-center text-[13px] font-medium text-white"></div>
+        <div id="camera-status" role="status" class="absolute inset-0 hidden items-center justify-center bg-black/70 px-8 text-center text-[14px] font-medium text-white"></div>
     </div>
     <div class="bg-black px-8 pt-5 pb-10 flex items-center justify-between">
-        <button type="button" onclick="closeCamera()" class="text-white/80 hover:text-white font-semibold text-[14px] px-3 py-2">Batal</button>
+        <button type="button" onclick="closeCamera()" class="text-white/80 hover:text-white font-semibold text-[14px] px-3 py-2 min-h-11">Batal</button>
         <button type="button" id="btn-capture-camera" onclick="captureCamera()" disabled class="w-16 h-16 rounded-full bg-white border-4 border-white/40 shadow-lg disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Ambil foto"></button>
-        <button type="button" onclick="openGalleryFromCamera()" class="text-white/80 hover:text-white font-semibold text-[14px] px-3 py-2">Galeri</button>
+        <button type="button" onclick="openGalleryFromCamera()" class="text-white/80 hover:text-white font-semibold text-[14px] px-3 py-2 min-h-11">Galeri</button>
     </div>
 </div>
 
-<div id="loading-overlay" class="fixed inset-0 bg-white/90 backdrop-blur-sm z-[60] hidden flex-col items-center justify-center">
-    <svg class="animate-spin h-10 w-10 text-[#0F47A1] mb-4" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+<div id="loading-overlay" role="status" aria-live="polite" class="fixed inset-0 bg-white/90 backdrop-blur-sm z-[60] hidden flex-col items-center justify-center">
+    <svg class="animate-spin h-10 w-10 text-[#0F47A1] mb-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
     <p class="text-sm text-gray-800 font-bold animate-pulse">Faktur sedang diproses, mohon tunggu...</p>
 </div>
 
-<div id="ocr-fail-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm px-4">
+<div id="ocr-fail-modal" role="dialog" aria-modal="true" aria-labelledby="ocr-fail-title" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm px-4">
     <div class="bg-white w-full max-w-sm rounded-[24px] p-6 text-center shadow-2xl transform transition-all animate-slideUp">
-        <div class="w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-100">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        <div class="w-12 h-12 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-100">
+            <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
         </div>
-        <h3 class="text-[16px] font-bold text-gray-900 mb-1">Gagal Membaca Faktur</h3>
-        <p class="text-[12px] text-gray-500 mb-6 leading-relaxed">AI sedang sibuk atau foto kurang jelas. Anda tetap bisa melanjutkan proses dengan mengisi data faktur secara manual.</p>
+        <h3 id="ocr-fail-title" class="text-[16px] font-bold text-gray-900 mb-1">Gagal Membaca Faktur</h3>
+        <p class="text-[13px] text-gray-500 mb-6 leading-relaxed">AI sedang sibuk atau foto kurang jelas. Anda tetap bisa melanjutkan proses dengan mengisi data faktur secara manual.</p>
         <div class="flex space-x-3">
-            <button onclick="closeOcrFailModal()" class="w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-xl text-[13px] transition">Kembali</button>
-            <button id="btn-lanjut-manual" class="w-1/2 bg-[#0F47A1] hover:bg-blue-900 text-white font-semibold py-3 rounded-xl text-[13px] shadow-md transition">Lanjut Manual</button>
+            <button type="button" onclick="closeOcrFailModal()" class="w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-xl text-[13px] transition">Kembali</button>
+            <button type="button" id="btn-lanjut-manual" class="w-1/2 bg-[#0F47A1] hover:bg-blue-900 text-white font-semibold py-3 rounded-xl text-[13px] shadow-md transition">Lanjut Manual</button>
         </div>
     </div>
 </div>
@@ -322,8 +322,7 @@
                 blob = await canvasToBlob(canvas, 'image/jpeg', quality);
             }
 
-            const dataUrl = await blobToDataUrl(blob);
-            await sendToOcrApi(blob, dataUrl);
+            await sendToOcrApi(blob);
         } catch (error) {
             console.error(error);
             showLoadingOverlay(false);
@@ -352,19 +351,6 @@
         alert('Penyimpanan sementara browser penuh atau diblokir. Tutup tab lain atau matikan mode privat, lalu coba lagi.');
     }
 
-    function dataUrlToBlob(dataUrl) {
-        const parts = dataUrl.split(',');
-        const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
-        const binary = atob(parts[1]);
-        const bytes = new Uint8Array(binary.length);
-
-        for (let i = 0; i < binary.length; i++) {
-            bytes[i] = binary.charCodeAt(i);
-        }
-
-        return new Blob([bytes], { type: mime });
-    }
-
     function canvasToBlob(canvas, type, quality) {
         return new Promise((resolve, reject) => {
             if (canvas.toBlob) {
@@ -383,20 +369,11 @@
         });
     }
 
-    function blobToDataUrl(blob) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result);
-            reader.onerror = () => reject(new Error('Gagal membaca foto.'));
-            reader.readAsDataURL(blob);
-        });
-    }
-
     /**
      * Kompres foto dari kamera/galeri agar aman untuk semua device:
      * - Membatasi sisi terpanjang ke 1600px (teks nota tetap terbaca).
      * - Menurunkan kualitas bertahap sampai ukuran file <= 2MB.
-     * - Hasilnya berupa Blob (dikirim ke server) + base64 (untuk sessionStorage).
+     * - Hasilnya berupa Blob (dikirim ke server untuk OCR, tidak disimpan).
      */
     function compressImage(file) {
         return new Promise((resolve, reject) => {
@@ -448,8 +425,7 @@
                         blob = await canvasToBlob(canvas, 'image/jpeg', quality);
                     }
 
-                    const dataUrl = await blobToDataUrl(blob);
-                    resolve({ blob, dataUrl });
+                    resolve(blob);
                 } catch (e) {
                     reject(e);
                 } finally {
@@ -476,16 +452,15 @@
         showLoadingOverlay(true);
 
         try {
-            const { blob, dataUrl } = await compressImage(file);
+            const blob = await compressImage(file);
 
-            // Mode isi manual melewati proses AI sepenuhnya. Foto tetap
-            // disimpan sebagai bukti lalu user langsung mengisi datanya.
+            // Mode isi manual melewati proses AI sepenuhnya. Foto tidak disimpan.
             if (inputMode === 'manual') {
-                saveManualInput(dataUrl);
+                saveManualInput();
                 return;
             }
 
-            await sendToOcrApi(blob, dataUrl);
+            await sendToOcrApi(blob);
         } catch (e) {
             console.error(e);
             showLoadingOverlay(false);
@@ -499,7 +474,7 @@
         modal.classList.remove('flex');
     }
 
-    function saveManualInput(compressedBase64) {
+    function saveManualInput() {
         showLoadingOverlay(false);
 
         // Buat data kosong dengan flag is_manual agar halaman input langsung
@@ -514,11 +489,9 @@
             is_manual: true
         };
 
-        // PENTING: Foto tetap disimpan ke sessionStorage biar ga hilang!
         const dataSaved = safeSessionSet('ocrData', JSON.stringify(fallbackData));
-        const imageSaved = safeSessionSet('ocrImage', compressedBase64);
 
-        if (!dataSaved || !imageSaved) {
+        if (!dataSaved) {
             showSessionError();
             return;
         }
@@ -526,7 +499,7 @@
         window.location.href = "{{ route('sales.input') }}";
     }
 
-    function triggerManualFallback(compressedBase64) {
+    function triggerManualFallback() {
         showLoadingOverlay(false);
 
         const modal = document.getElementById('ocr-fail-modal');
@@ -535,11 +508,11 @@
 
         const btnManual = document.getElementById('btn-lanjut-manual');
         btnManual.onclick = function() {
-            saveManualInput(compressedBase64);
+            saveManualInput();
         };
     }
 
-    async function sendToOcrApi(imageBlob, compressedBase64) {
+    async function sendToOcrApi(imageBlob) {
         const formData = new FormData(); 
         // Kirim hasil kompresi (bukan foto asli) agar tidak kena limit upload
         // server dan lebih cepat di jaringan mobile.
@@ -580,9 +553,8 @@
 
             if (response.ok && result && result.success) {
                 const dataSaved = safeSessionSet('ocrData', JSON.stringify(result.data));
-                const imageSaved = safeSessionSet('ocrImage', compressedBase64);
 
-                if (!dataSaved || !imageSaved) {
+                if (!dataSaved) {
                     showLoadingOverlay(false);
                     showSessionError();
                     return;
@@ -592,12 +564,12 @@
             } else {
                 // JIKA API GEMINI GAGAL/LIMIT, LEMPAR KE MODAL MANUAL
                 console.warn('OCR Gagal:', result && result.message ? result.message : raw);
-                triggerManualFallback(compressedBase64);
+                triggerManualFallback();
             }
         } catch (e) {
             // JIKA ERROR JARINGAN / TIMEOUT / IPHONE MEMORY LIMIT, LEMPAR KE MODAL MANUAL
             console.error('Network/System Error:', e);
-            triggerManualFallback(compressedBase64);
+            triggerManualFallback();
         } finally {
             clearTimeout(timeoutId);
         }
@@ -614,6 +586,25 @@
     document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden' && !cameraBusy && cameraStream) {
             closeCamera();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+
+        if (!document.getElementById('camera-modal')?.classList.contains('hidden')) {
+            closeCamera();
+            return;
+        }
+
+        if (!document.getElementById('upload-modal')?.classList.contains('hidden')) {
+            closeUploadModal();
+            return;
+        }
+
+        const failModal = document.getElementById('ocr-fail-modal');
+        if (failModal && !failModal.classList.contains('hidden')) {
+            closeOcrFailModal();
         }
     });
 </script>

@@ -38,18 +38,18 @@
                     <div class="flex-grow">
                         <h3 class="text-[15px] font-bold text-gray-900">{{ $s->full_name }}</h3>
                         <div class="flex items-center mt-1 space-x-2">
-                            <span class="text-[11px] text-gray-500 font-medium">{{ $s->total_toko }} toko pegangan</span>
+                            <span class="text-[12px] text-gray-500 font-medium">{{ $s->total_toko }} toko pegangan</span>
                             <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded text-[#F59E0B] bg-[#FFF7ED]">{{ $s->belum_lunas_count }} Belum Lunas</span>
+                            <span class="text-[12px] font-bold px-2 py-0.5 rounded text-[#B45309] bg-[#FFF7ED]">{{ $s->belum_lunas_count }} Belum Lunas</span>
                         </div>
                     </div>
                     
                     <div class="pl-2">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                     </div>
                 </a>
                 @empty
-                <div class="text-center py-10 text-gray-400 text-[13px] font-medium">Belum ada data sales.</div>
+                <div class="text-center py-10 text-gray-500 text-[13px] font-medium">Belum ada data sales.</div>
                 @endforelse
             </div>
 

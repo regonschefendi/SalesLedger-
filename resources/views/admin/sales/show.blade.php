@@ -38,7 +38,7 @@
                         <div class="w-7 h-7 bg-blue-50 text-[#2563EB] rounded-lg flex items-center justify-center flex-shrink-0">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"></path></svg>
                         </div>
-                        <p class="text-[11px] font-bold text-gray-500">Toko Pegangan</p>
+                        <p class="text-[12px] font-bold text-gray-500">Toko Pegangan</p>
                     </div>
                     <p class="text-[14px] font-bold text-gray-900">{{ $stats['total_toko'] }} Toko</p>
                 </div>
@@ -48,27 +48,27 @@
                         <div class="w-7 h-7 bg-blue-50 text-[#2563EB] rounded-lg flex items-center justify-center flex-shrink-0">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
                         </div>
-                        <p class="text-[11px] font-bold text-gray-500">Nota Masuk</p>
+                        <p class="text-[12px] font-bold text-gray-500">Nota Masuk</p>
                     </div>
                     <p class="text-[14px] font-bold text-gray-900">{{ $stats['total_nota'] }} Nota</p>
                 </div>
 
                 <div class="border border-gray-100 rounded-2xl p-4 bg-white shadow-sm flex flex-col justify-center space-y-2">
                     <div class="flex items-center space-x-2">
-                        <div class="w-7 h-7 bg-[#ECFDF5] text-[#10B981] rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div class="w-7 h-7 bg-[#ECFDF5] text-[#047857] rounded-lg flex items-center justify-center flex-shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                         </div>
-                        <p class="text-[11px] font-bold text-gray-500">Total Tagihan</p>
+                        <p class="text-[12px] font-bold text-gray-500">Total Tagihan</p>
                     </div>
                     <p class="text-[14px] font-bold text-gray-900">{{ Format::rupiah($stats['total_tagihan']) }}</p>
                 </div>
 
                 <div class="border border-gray-100 rounded-2xl p-4 bg-white shadow-sm flex flex-col justify-center space-y-2">
                     <div class="flex items-center space-x-2">
-                        <div class="w-7 h-7 bg-[#FFF7ED] text-[#F59E0B] rounded-lg flex items-center justify-center flex-shrink-0">
+                        <div class="w-7 h-7 bg-[#FFF7ED] text-[#B45309] rounded-lg flex items-center justify-center flex-shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <p class="text-[11px] font-bold text-gray-500">Sisa Tagihan</p>
+                        <p class="text-[12px] font-bold text-gray-500">Sisa Tagihan</p>
                     </div>
                     <p class="text-[14px] font-bold text-gray-900">{{ Format::rupiah($stats['sisa_tagihan']) }}</p>
                 </div>
@@ -81,7 +81,7 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
                     </div>
                     <div>
-                        <p class="text-[11px] font-bold text-gray-600 leading-tight">Lunas</p>
+                        <p class="text-[12px] font-bold text-gray-600 leading-tight">Lunas</p>
                         <p class="text-[15px] font-bold text-gray-900">{{ $stats['lunas_count'] }} Nota</p>
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                         <span class="text-[16px] font-bold">!</span>
                     </div>
                     <div>
-                        <p class="text-[11px] font-bold text-gray-600 leading-tight">Belum Lunas</p>
+                        <p class="text-[12px] font-bold text-gray-600 leading-tight">Belum Lunas</p>
                         <p class="text-[15px] font-bold text-gray-900">{{ $stats['belum_lunas_count'] }} Nota</p>
                     </div>
                 </div>
@@ -105,24 +105,25 @@
                     </div>
                     <div class="flex-grow">
                         <h3 class="text-[14px] font-bold text-gray-900">{{ $toko->nama_toko }}</h3>
-                        <p class="text-[11px] text-gray-500 font-medium mt-0.5">{{ $toko->total_nota }} nota diproses</p>
+                        <p class="text-[12px] text-gray-500 font-medium mt-0.5">{{ $toko->total_nota }} nota diproses</p>
                     </div>
                     <div class="flex items-center space-x-2">
                         @php
                             $statusBadge = match ($toko->status) {
-                                'lunas' => ['label' => 'Lunas', 'class' => 'text-[#10B981] bg-[#ECFDF5]'],
-                                'belum_lunas' => ['label' => 'Belum Lunas', 'class' => 'text-[#F59E0B] bg-[#FFF7ED]'],
+                                'lunas' => ['label' => 'Lunas', 'class' => 'text-[#047857] bg-[#ECFDF5]'],
+                                'belum_lunas' => ['label' => 'Belum Lunas', 'class' => 'text-[#B45309] bg-[#FFF7ED]'],
                                 default => ['label' => 'Belum Ada Faktur', 'class' => 'text-gray-500 bg-gray-100'],
                             };
                         @endphp
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded {{ $statusBadge['class'] }}">
+                        <span class="text-[12px] font-bold px-2 py-0.5 rounded {{ $statusBadge['class'] }}">
                             {{ $statusBadge['label'] }}
                         </span>
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        </span>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                     </div>
                 </a>
                 @empty
-                <div class="text-center py-6 text-gray-400 text-[12px] font-medium border border-dashed border-gray-200 rounded-xl">Belum ada toko yang dipegang.</div>
+                <div class="text-center py-6 text-gray-500 text-[12px] font-medium border border-dashed border-gray-200 rounded-xl">Belum ada toko yang dipegang.</div>
                 @endforelse
             </div>
 
